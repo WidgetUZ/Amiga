@@ -1,112 +1,1396 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workbench 1.3</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2300001c'/%3E%3Crect x='4' y='1' width='6' height='5' fill='%23f38204'/%3E%3Crect x='3' y='8' width='10' height='7' fill='%23f7fbf7'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-<style>
-:root{--b:#0055aa;--k:#00001c;--w:#f7fbf7;--o:#f38204}
-*{box-sizing:border-box;margin:0;padding:0;cursor:inherit}
-html{height:100%;cursor:default}
-body{height:100%;overflow:hidden;background:var(--b);font:8px/9px 'Press Start 2P',monospace;-webkit-font-smoothing:none;user-select:none;touch-action:none}
-[hidden]{display:none!important}
-canvas{display:block;image-rendering:crisp-edges;image-rendering:pixelated;flex:none}
-/* ekran Workbencha: 1 jednostka = 1 piksel hires szeroki, 1 wiersz = 2 piksele wysokie */
-#wb{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--b);overflow:hidden}
-#dt{position:absolute;left:0;right:0;top:11px;bottom:0;overflow:hidden}
-#wins{position:absolute;inset:0;pointer-events:none}
-#bar{position:absolute;left:0;right:0;top:0;height:11px;background:var(--w);color:var(--k);display:flex;align-items:center;z-index:100000;white-space:nowrap;border-bottom:1px solid var(--b)}
-#tl{flex:1;padding-left:8px;overflow:hidden}
-#mn{display:none;flex:1}
-#bar.m #tl{display:none}#bar.m #mn{display:flex}
-#ck{padding-right:12px}
-.mt{display:block;padding:0 8px;height:11px;line-height:11px}
-.mt.on{background:var(--k);color:var(--w)}
-#dd{position:absolute;top:11px;z-index:100001;background:var(--b);border:1px solid var(--w);padding:1px 0;min-width:130px;color:var(--w)}
-.mi{padding:2px 8px;white-space:nowrap}
-.mi:hover{background:var(--w);color:var(--b)}
-.win{position:absolute;display:flex;flex-direction:column;background:var(--b);pointer-events:auto;overflow:hidden}
-.tb{height:10px;flex:none;display:flex;background:var(--b);color:var(--w);overflow:hidden;box-shadow:inset 0 1px var(--w),inset 0 -1px var(--w)}
-.win.a .tb,.rq .tb{background:var(--w);color:var(--k);box-shadow:none}
-.tt{padding:0 6px;line-height:10px;white-space:nowrap;overflow:hidden;flex:none;max-width:60%}
-.hat{flex:1;margin:2px 0;background:var(--hatA) 0 0/2px 2px}
-.mid{flex:1;display:flex;min-height:0;border-left:2px solid var(--w)}
-.c{flex:1;min-width:0;position:relative;overflow:scroll;scrollbar-width:none}
-.c::-webkit-scrollbar{display:none}
-.vs{width:16px;flex:none;display:flex;flex-direction:column}
-.vt{flex:1;border-left:2px solid var(--w);border-right:2px solid var(--w);position:relative;min-height:0}
-.vk{position:absolute;left:2px;width:8px;top:0;height:100%;background:var(--w)}
-.bt{height:9px;flex:none;display:flex;border-left:2px solid var(--w)}
-.ht{flex:1;border-top:1px solid var(--w);border-bottom:1px solid var(--w);position:relative;min-width:0}
-.hk{position:absolute;top:2px;height:3px;left:0;width:100%;background:var(--w)}
-.ic{position:absolute;width:100px;text-align:center;color:var(--w)}
-.ic canvas{margin:0 auto 3px}
-.ic span{display:block;word-break:break-all}
-.ic.g{pointer-events:none;opacity:.7;z-index:99999}
-.rq{position:absolute;left:calc(50% - 140px);top:40px;width:280px;background:var(--b);color:var(--w);border:1px solid var(--w);z-index:150000}
-.rq .tb b{font-weight:400;padding:0 6px;line-height:10px}
-.bd{padding:10px;line-height:11px}
-.bd p{margin-bottom:8px}
-.fs label{display:block;margin-bottom:8px}
-.rq input{display:block;width:100%;margin-top:3px;font:inherit;color:var(--k);background:var(--w);border:0;padding:2px 4px;outline:0;user-select:text;cursor:text}
-.rq input:focus{box-shadow:0 0 0 1px var(--o)}
-.pk{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.pk canvas{border:1px solid var(--w);padding:2px}
-.bs{display:flex;justify-content:space-around;margin-top:4px}
-.bs u{text-decoration:none;border:1px solid var(--w);padding:2px 10px}
-.bs u:active{background:var(--w);color:var(--b)}
-/* ekran startowy Kickstart: grafiki 1:1 z oryginału */
-#boot{position:fixed;inset:0;z-index:200000;background:#401040;transition:opacity .45s;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:640px;height:480px;transform-origin:center}
-#stage>*{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
-#logo{left:82px;top:103px}#dr{left:442px;top:203px;z-index:3}#fl{left:453px;top:253px;z-index:4}
-#led{display:none;left:468px;top:232px;width:8px;height:2px;background:#f38204;z-index:5}
-#rom{left:82px;top:285px;font:8px/20px 'Press Start 2P',monospace;color:#e8a787;white-space:pre}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Last Arcade Action: RETRO 2000</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1b1336 0%, #3b1d54 55%, #7c3aed 100%);
+            font-family: 'Courier New', Courier, monospace;
+            color: #fff;
+        }
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow: hidden;
+        }
 
-.win:not(.a) .hat{background:var(--hatI) 0 0/2px 2px}
-.sy{padding:6px 8px;line-height:11px;color:var(--w)}
-.row{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-bottom:6px}
-.sg{flex:1;min-width:0;font:inherit;color:var(--k);background:var(--w);border:0;padding:2px 4px;outline:0;user-select:text;cursor:text}
-.sg:focus{box-shadow:0 0 0 1px var(--o)}
-.bn{text-decoration:none;border:1px solid var(--w);padding:1px 6px;white-space:nowrap;display:inline-block}
-.bn:active{background:var(--w);color:var(--b)}
-.hd{color:var(--o);font-weight:400;font-size:8px}
-h2.hd{margin:2px 0 6px;text-transform:uppercase}h3.hd{margin:8px 0 3px}
-.sy p{margin-bottom:5px}
-.big{font-size:16px;line-height:20px;color:var(--o)}
-.wn{display:flex;gap:10px;align-items:center;margin:4px 0 8px}
-.fcs{display:flex;gap:4px}.fc{width:46px;text-align:center}.fc canvas{margin:1px auto}
-.lk{color:var(--o)}.lk:hover{background:var(--w);color:var(--b)}
-.wk canvas{margin:0 0 6px;border:1px solid var(--w)}
-.pp{z-index:150001;width:340px;left:calc(50% - 170px);top:20px}
-.pg{display:flex;flex-wrap:wrap;gap:4px;max-height:96px;overflow:auto;scrollbar-color:#f38204 #0055aa;margin-bottom:6px}
-.cell{padding:2px;border:1px solid transparent}.cell:hover{border-color:var(--w)}.cell.on{border-color:var(--o)}
-.pm{position:absolute;z-index:100002;background:var(--b);border:1px solid var(--w);padding:1px 0;min-width:130px;color:var(--w)}
-.sep{border-top:1px solid var(--w);margin:2px 0}.mi.dis{opacity:.45}.mi.dis:hover{background:none;color:var(--w)}
-.fcs{flex-wrap:wrap;gap:2px}.fc{width:38px}.wn canvas{margin:0}
-.win.sh{height:auto!important}.win.sh .mid,.win.sh .bt{display:none}
-.im{margin:0 0 6px}.im canvas{border:1px solid var(--w)}
-.ytv{width:160px;height:45px;overflow:hidden;margin-bottom:6px;background:var(--k)}
-.yti div{margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bn.on{background:var(--w);color:var(--b)}.fi{margin-bottom:6px}.fi .dd2{color:var(--o)}
-.pt{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#000}.pt iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#000}body.drag iframe{pointer-events:none}
-</style>
+        /* --- Obudowa RETRO 2000 (inspirowana załącznikiem) --- */
+        .retro-shell {
+            background: #d8d3be;
+            border: 3px solid #8c8775;
+            border-radius: 14px 14px 56px 14px;
+            box-shadow:
+                inset 0 3px 0 #ede9d8,
+                inset -4px -4px 0 #b5b09b,
+                0 14px 32px rgba(0, 0, 0, 0.55);
+            padding: 12px 12px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 980px;
+            max-height: 100%;
+        }
+
+        .retro-bezel {
+            background: #6e7075;
+            border: 3px solid #494b50;
+            border-radius: 10px 10px 36px 10px;
+            padding: 10px 10px 6px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55);
+        }
+
+        .retro-screen {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: radial-gradient(circle at 50% 25%, #3b2d71 0%, #1c1642 60%, #100c29 100%);
+            border: 3px solid #26272b;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dekoracyjne bąbelki / gwiazdki w tle ekranu */
+        .retro-screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(255,255,255,0.16) 0 18px, transparent 19px),
+                radial-gradient(circle at 78% 18%, rgba(255,255,255,0.14) 0 24px, transparent 25px),
+                radial-gradient(circle at 86% 26%, rgba(255,255,255,0.12) 0 12px, transparent 13px),
+                radial-gradient(circle at 25% 82%, rgba(255,255,255,0.1) 0 16px, transparent 17px);
+            pointer-events: none;
+        }
+
+        .retro-brand-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 5px 0 1px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #e5e7eb;
+            text-shadow: 1px 1px 0 #222;
+        }
+        .retro-led {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e, inset 0 1px 2px #bbf7d0;
+        }
+
+        canvas {
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        /* --- Okno wyboru bohatera wewnątrz ekranu (styl ze screena) --- */
+        #menu {
+            position: relative;
+            z-index: 20;
+            width: 90%;
+            max-width: 680px;
+            max-height: 92%;
+            background: #141145;
+            border: 3px solid #7c5dfa;
+            box-shadow:
+                0 0 0 3px #090724,
+                0 8px 20px rgba(0, 0, 0, 0.7);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-title {
+            font-size: clamp(1rem, 2.8vw, 1.45rem);
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #090724;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .modal-subtitle {
+            font-size: clamp(0.75rem, 2vw, 0.95rem);
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+
+        .path-warn {
+            font-size: 0.66rem;
+            color: #fde047;
+            background: rgba(120, 53, 15, 0.55);
+            border: 1px solid #f59e0b;
+            padding: 4px 8px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .hero-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .hero-card {
+            background: #facc15;
+            border: 3px solid #090724;
+            box-shadow: 0 3px 0 #854d0e;
+            padding: 6px 4px 5px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.1s ease;
+        }
+        .hero-card.selected {
+            background: #fde047;
+            border-color: #ffffff;
+            box-shadow: 0 0 0 3px #ef4444, 0 4px 0 #7f1d1d;
+            transform: translateY(-2px);
+        }
+        .asset-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.52rem;
+            font-weight: bold;
+            padding: 1px 3px;
+            background: rgba(9, 7, 36, 0.75);
+            color: #cbd5e1;
+        }
+        .asset-badge.loaded {
+            background: #14532d;
+            color: #86efac;
+        }
+        .hero-portrait {
+            width: 100%;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 2.1rem;
+        }
+        .hero-portrait canvas {
+            width: auto;
+            height: 100%;
+            background: transparent;
+        }
+        .hero-name {
+            font-size: 0.74rem;
+            font-weight: 900;
+            color: #090724;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+            line-height: 1.1;
+        }
+        .hero-combo {
+            font-size: 0.58rem;
+            font-weight: bold;
+            color: #422006;
+            margin-top: 2px;
+        }
+
+        .worlds-list {
+            font-size: clamp(0.68rem, 1.9vw, 0.84rem);
+            font-weight: bold;
+            color: #f8fafc;
+            line-height: 1.45;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+        }
+        .btn-start {
+            background: #22c55e;
+            color: #052e16;
+            border: 2px solid #090724;
+            box-shadow: 3px 3px 0 #090724;
+            padding: 7px 20px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+        }
+        .btn-start:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #090724;
+        }
+        .btn-assets {
+            background: #334155;
+            color: #f8fafc;
+            border: 2px solid #090724;
+            box-shadow: 3px 3px 0 #090724;
+            padding: 7px 12px;
+            font-size: 0.74rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .controls-hint {
+            font-size: 0.62rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        /* --- Dolny panel przycisków konsolki (kwadratowe przyciski z cieniem jak na screenie) --- */
+        .retro-controls {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 14px;
+            gap: 10px;
+        }
+        .retro-pad-grid {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8px;
+        }
+        .retro-vertical-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .retro-actions-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .retro-ab-row {
+            display: flex;
+            gap: 12px;
+        }
+        .retro-btn {
+            width: 58px;
+            height: 58px;
+            background: #2f3342;
+            border: 3px solid #12141c;
+            box-shadow: 4px 4px 0 #0c0d12, inset 0 2px 0 #4b5166;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .retro-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 #0c0d12;
+        }
+        .retro-btn.act-b {
+            background: #7f1d1d;
+            box-shadow: 4px 4px 0 #0c0d12, inset 0 2px 0 #b91c1c;
+            font-size: 0.76rem;
+        }
+        .retro-btn.act-a {
+            background: #92400e;
+            box-shadow: 4px 4px 0 #0c0d12, inset 0 2px 0 #d97706;
+            font-size: 0.76rem;
+        }
+        .retro-sub-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 2px;
+        }
+        .retro-pill {
+            background: #475569;
+            border: 2px solid #0f172a;
+            box-shadow: 3px 3px 0 #0f172a;
+            color: #f8fafc;
+            padding: 5px 12px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+        }
+        .retro-pill:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #0f172a;
+        }
+
+        /* --- Tryb pionowy (telefon) dopasowany 1:1 do układu ze screena --- */
+        @media (max-aspect-ratio: 1/1) {
+            #game-container {
+                padding: 8px;
+                align-items: stretch;
+            }
+            .retro-shell {
+                max-width: 440px;
+                margin: 0 auto;
+                padding: 10px 10px 16px;
+                justify-content: space-between;
+            }
+            .retro-screen {
+                aspect-ratio: 10 / 11;
+            }
+            #menu {
+                width: 90%;
+                padding: 12px 10px;
+            }
+            .hero-selector {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .hero-portrait {
+                height: 62px;
+                font-size: 1.9rem;
+            }
+            .retro-controls {
+                display: flex;
+                flex: 1;
+            }
+        }
+    </style>
 </head>
 <body>
-<div id="wb">
-  <div id="dt" class="c" data-id="0"></div>
-  <div id="wins"></div>
-  <div id="bar"><span id="tl">Workbench 1.3&nbsp; 429544 graphics mem&nbsp; 1939488 other mem</span><span id="ck"></span></div>
-  </div>
-<div id="boot"><div id="stage">
-<img id="logo" alt="" src="data:image/png;base64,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">
-<div id="rom">3.9 ROM   45.057
-Copyright © 1985-2002
-Amiga, Inc.
-All Rights Reserved.</div>
-<img id="dr" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ4AAAAoCAYAAAAPFkMTAAADWUlEQVR42u1dS47TQBSs92KxhR2IBQsWiNmi7JlB4g7DEbgBnIAbcAXEEdgg1khs0RyBPSsQ6WLhxOl22u6Op+1k7FdSNHHiX7rL9V69bnvk8sElDIYJIN57VoDi88fXPyl4AmC1fUlk5dgOpNBJseN96gd07Ucyj9W3LifujNu0GUbok1Lnze36BLAB8Pv67ZfHFeAEKk9B3pvopE/VWIbJe9UBVF/EFMB9AKqAgmRlnW8oDmqXyFABxx07SVpjGcpwjtJaDrjFymenmOYZSkVZYWs5JJd6iV8E2jBVjJWGaNx0BwTLiJysPNcRgYOq4uH1O2thQyRTi3/169OH5JaacpWW9xnixIgFSMndcqV58VqgZnoNaUcRNRaDFG+nei6guFojLx7aqYJtYxGjlPYIJ6Q9DiD73M+wdAzmQDrUUrauxdI8w7B8rlcv+8OsL6lGQEMjeAyztmTCFgbTZLIWr99Zjrd07Hmhe0HKF6amjtdrLBJ1GcMSicc6FdsLUXbOJwA2mdKlLaab4i0dYcXENSJ1rCdOlFM2gQKaqzXEUrDMYVVm5XglHIxhhoqHrRiJG5L3p8spu3ju/zUYmhJwUwp2Q7buEDqLqIYec3GbzbMUr2vZcNfYUk5JOrmQeQyzp4tQJa1fLNfdB5NGVtt5m1hlbV5Z98yUdEp8/X4TOk1qMdWj1MR+uX4OOEL/CSjZJRVnijfX3N/JYXmjYKj1DaeIBKE3o6xCU7w5k4/E1fqiIUPpSb3fftx0HrePsyga9A3nF2495fHnU5a6f4bDmbwx4i0CGtyUU0b5FFfri445n0laWY43f8Wru5jFCxiuMRmHLjqZS8pkOd6jN+97v7cZMOVJ54+rh8p01GySo5xuvl6O9cOZSC8N4xoLbEBoiwyDhrdGocdoitdmvyna1MxTvHrxDH46J3R1rU1OPu5urnbW3JPQwbYnfZxS8Yx4Cwi5h4bjHPT4xFekYWRz0eric3kyhE7dGMLQgLQ/MxS6qMlzftDStIpH8nCqVeQzQzk48Bwv7H2OJyL2KLIZQiHndmETgFTbi+Ev62cgjzKYfNfTpY7GM+Q2YH0r5K7N/gCoxPt3A4LjnpY+lO2nJA0HrjOXC6bEPiXnuKRQhO1nDOyGUtx/J8sTQn2CSI8AAAAASUVORK5CYII="><i id="led"></i>
-<img id="fl" alt="" src="data:image/png;base64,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
+
+<div id="game-container">
+    <div class="retro-shell">
+        <div class="retro-bezel">
+            <div class="retro-screen">
+                <div id="menu">
+                    <div>
+                        <div class="modal-title">🎬 Last Arcade Action</div>
+                        <div class="modal-subtitle">Wybierz bohatera:</div>
+                        <div class="path-warn" id="pathWarn">Otwarto przez <b>content://</b> — kliknij <b>WCZYTAJ GRAFIKI</b>, aby załadować pliki z telefonu.</div>
+                    </div>
+
+                    <div class="hero-selector" id="selectors"></div>
+
+                    <div class="worlds-list">
+                        Nakatomi Plaza &bull; Last Action Hero<br>
+                        Texas Border &bull; San Angeles
+                    </div>
+
+                    <div class="menu-actions">
+                        <button class="btn-start" onclick="startGame(0, 0)">START</button>
+                        <label class="btn-assets">
+                            WCZYTAJ GRAFIKI
+                            <input type="file" id="assetPicker" accept="image/*" multiple hidden>
+                        </label>
+                    </div>
+
+                    <div class="controls-hint" id="assetStatus">PC: Strzałki/WASD • Z = Cios • X = Kombo • C = Strzał</div>
+                </div>
+
+                <canvas id="gameCanvas" width="960" height="540" style="display:none;"></canvas>
+            </div>
+
+            <div class="retro-brand-bar">
+                <span class="retro-led"></span>
+                <span>RETRO 2000</span>
+            </div>
+        </div>
+
+        <div class="retro-controls" id="mobile-controls">
+            <div class="retro-pad-grid">
+                <div class="retro-btn" id="btn-left">◀</div>
+
+                <div class="retro-vertical-col">
+                    <div class="retro-btn" id="btn-up">▲</div>
+                    <div class="retro-btn" id="btn-down">▼</div>
+                </div>
+
+                <div class="retro-btn" id="btn-right">▶</div>
+            </div>
+
+            <div class="retro-sub-row">
+                <div class="retro-pill" id="btn-punch">B • CIOS</div>
+                <div class="retro-pill" id="btn-kick" style="background:#b45309;">A • KOMBO</div>
+                <div class="retro-pill" id="btn-shoot">STRZAŁ</div>
+                <div class="retro-pill" id="btn-menu-open">MENU</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const HEROES = [
+    { id: 'mcclain', shortName: 'MCCLAIN', name: 'John McClain',   style: '#b5a18a', pants: '#2c3e50', icon: '🔫', comboName: 'Sierpowy + Kolba', basePath: 'assets/mcclain' },
+    { id: 'slater',  shortName: 'SLATER',  name: 'Jack Slater',    style: '#7a3b14', pants: '#2b547e', icon: '🧥', comboName: 'Podbródkowy',      basePath: 'assets/slater' },
+    { id: 'walker',  shortName: 'WALKER',  name: 'Cordell Walker', style: '#3a5a40', pants: '#1f3a52', icon: '🤠', comboName: 'Z Półobrotu!',     basePath: 'assets/walker' },
+    { id: 'spartan', shortName: 'SPARTAN', name: 'John Spartan',   style: '#1d3557', pants: '#111827', icon: '🦾', comboName: 'Frontalny Kop',    basePath: 'assets/spartan' }
+];
+
+const STAGES = [
+    {
+        name: 'Nakatomi Plaza',
+        bossName: 'Baron Iron',
+        bossId: 'boss1',
+        sky: '#111827',
+        road: '#4b5563',
+        subNames: ['1-1 STREET APPROACH', '1-2 OFFICE HALLWAY', '1-3 UNDERGROUND PARKING', '1-4 PLAZA FRONT (BOSS)'],
+        subPaths: ['assets/stage1_1', 'assets/stage1_2', 'assets/stage1_3', 'assets/stage1_4']
+    },
+    {
+        name: 'Dystopia Downtown',
+        bossName: 'Vandal Vance',
+        bossId: 'boss2',
+        sky: '#6b7075',
+        road: '#9a9fa3',
+        subNames: ['2-1 RUINED AVENUE', '2-2 BOARDED SHOPS', '2-3 BANK BREACH', '2-4 DOWNTOWN CORE (BOSS)'],
+        subPaths: ['assets/stage2_1', 'assets/stage2_2', 'assets/stage2_3', 'assets/stage2_4']
+    },
+    {
+        name: 'Texas Border',
+        bossName: 'Ironhorse Vance',
+        bossId: 'boss3',
+        sky: '#7c3f1d',
+        road: '#8d6e63',
+        subNames: ['3-1 DUSTY HIGHWAY', '3-2 BORDER OUTPOST', '3-3 CANYON DEPOT', '3-4 SALOON STREET (BOSS)'],
+        subPaths: ['assets/stage3_1', 'assets/stage3_2', 'assets/stage3_3', 'assets/stage3_4']
+    },
+    {
+        name: 'San Angeles',
+        bossName: 'Cyber Phoenix',
+        bossId: 'boss4',
+        sky: '#0f2942',
+        road: '#374151',
+        subNames: ['4-1 NEON BOULEVARD', '4-2 CRYO FACILITY', '4-3 SUBTERRANEAN SECTOR', '4-4 SAN ANGELES PLAZA (BOSS)'],
+        subPaths: ['assets/stage4_1', 'assets/stage4_2', 'assets/stage4_3', 'assets/stage4_4']
+    }
+];
+
+const assets = {
+    heroSpriteSheets: {},
+    enemySpriteSheets: {},
+    subBgs: {}
+};
+
+let selectedHeroIndex = 0;
+
+const selectorsContainer = document.getElementById('selectors');
+HEROES.forEach((hero, index) => {
+    const card = document.createElement('div');
+    card.className = `hero-card ${index === 0 ? 'selected' : ''}`;
+    card.id = `hero-${index}`;
+    card.onclick = () => selectHero(index);
+    card.innerHTML = `
+        <span class="asset-badge" id="badge-${hero.id}">CODE</span>
+        <div class="hero-portrait" id="portrait-${hero.id}">${hero.icon}</div>
+        <div class="hero-name">${hero.shortName}</div>
+        <div class="hero-combo">${hero.comboName}</div>
+    `;
+    selectorsContainer.appendChild(card);
+});
+
+function selectHero(index) {
+    document.querySelectorAll('.hero-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById(`hero-${index}`).classList.add('selected');
+    selectedHeroIndex = index;
+    playSound('select', 240, 0.08);
+}
+
+let audioCtx = null;
+function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSound(type, freq = 200, duration = 0.1) {
+    try {
+        ensureAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'hit') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(25, audioCtx.currentTime + duration);
+            gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        } else if (type === 'shoot') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(750, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + duration);
+            gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        } else if (type === 'select') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        } else if (type === 'combo') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + duration);
+            gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        }
+
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+}
+
+function loadSmartImage(basePath, onSuccess, onFail) {
+    if (window.location.protocol === 'content:') {
+        if (onFail) onFail();
+        return;
+    }
+    const bust = Date.now();
+    const imgPng = new Image();
+    imgPng.src = `${basePath}.png?t=${bust}`;
+    imgPng.onload = () => onSuccess(imgPng);
+    imgPng.onerror = () => {
+        const imgJpg = new Image();
+        imgJpg.src = `${basePath}.jpg?t=${bust}`;
+        imgJpg.onload = () => onSuccess(imgJpg);
+        imgJpg.onerror = () => { if (onFail) onFail(); };
+    };
+}
+
+function stripSolidBackground(ctx2d, w, h) {
+    const imgData = ctx2d.getImageData(0, 0, w, h);
+    const d = imgData.data;
+
+    if (d[3] < 20 && d[((w - 1) * 4) + 3] < 20) return imgData;
+
+    const bgR = d[0], bgG = d[1], bgB = d[2];
+    const isNearWhiteBg = (bgR > 230 && bgG > 230 && bgB > 230);
+    if (!isNearWhiteBg) return imgData;
+
+    for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const dist = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+        if (dist < 42) {
+            d[i + 3] = 0;
+        } else if (dist < 78) {
+            d[i + 3] = Math.round(((dist - 42) / 36) * 255);
+        }
+    }
+    ctx2d.putImageData(imgData, 0, 0);
+    return imgData;
+}
+
+function processAndSliceSpriteSheet(targetMap, keyId, img, isHero, callback) {
+    const w = img.width;
+    const h = img.height;
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = w;
+    tempCanvas.height = h;
+    const tempCtx = tempCanvas.getContext('2d');
+    tempCtx.drawImage(img, 0, 0);
+
+    const animKeys = ['idle', 'walk', 'punch', 'combo', 'shoot'];
+    const anims = { idle: [], walk: [], punch: [], combo: [], shoot: [] };
+
+    let slicedByAlpha = false;
+    try {
+        const imgData = stripSolidBackground(tempCtx, w, h);
+        const data = imgData.data;
+
+        const rowHasPixel = new Uint8Array(h);
+        for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+                if (data[(y * w + x) * 4 + 3] > 25) {
+                    rowHasPixel[y] = 1;
+                    break;
+                }
+            }
+        }
+
+        const rowBands = [];
+        let inBand = false, bandStart = 0, emptyRows = 0;
+        for (let y = 0; y < h; y++) {
+            if (rowHasPixel[y]) {
+                if (!inBand) {
+                    inBand = true;
+                    bandStart = y;
+                }
+                emptyRows = 0;
+            } else if (inBand) {
+                emptyRows++;
+                if (emptyRows > 4) {
+                    if (y - emptyRows - bandStart > 14) {
+                        rowBands.push({ y1: Math.max(0, bandStart - 2), y2: Math.min(h - 1, y - emptyRows + 2) });
+                    }
+                    inBand = false;
+                }
+            }
+        }
+        if (inBand && h - bandStart > 14) {
+            rowBands.push({ y1: Math.max(0, bandStart - 2), y2: h - 1 });
+        }
+
+        rowBands.slice(0, 5).forEach((band, rowIdx) => {
+            const key = animKeys[rowIdx];
+            const colHasPixel = new Uint8Array(w);
+            for (let x = 0; x < w; x++) {
+                for (let y = band.y1; y <= band.y2; y++) {
+                    if (data[(y * w + x) * 4 + 3] > 25) {
+                        colHasPixel[x] = 1;
+                        break;
+                    }
+                }
+            }
+
+            let inSprite = false, xStart = 0, emptyCols = 0;
+            const extractFrame = (x1, x2) => {
+                const padX = Math.max(0, x1 - 4);
+                const endX = Math.min(w - 1, x2 + 4);
+                const sw = endX - padX + 1;
+                const sh = band.y2 - band.y1 + 1;
+                if (sw <= 10) return;
+                const frameCanvas = document.createElement('canvas');
+                frameCanvas.width = sw;
+                frameCanvas.height = sh;
+                frameCanvas.getContext('2d').drawImage(tempCanvas, padX, band.y1, sw, sh, 0, 0, sw, sh);
+                anims[key].push(frameCanvas);
+            };
+
+            for (let x = 0; x < w; x++) {
+                if (colHasPixel[x]) {
+                    if (!inSprite) {
+                        inSprite = true;
+                        xStart = x;
+                    }
+                    emptyCols = 0;
+                } else if (inSprite) {
+                    emptyCols++;
+                    if (emptyCols > 5) {
+                        extractFrame(xStart, x - emptyCols);
+                        inSprite = false;
+                    }
+                }
+            }
+            if (inSprite) extractFrame(xStart, w - 1);
+        });
+        slicedByAlpha = anims.idle.length > 0;
+    } catch (e) {
+        slicedByAlpha = false;
+    }
+
+    if (!slicedByAlpha) {
+        const framesPerRow = [4, 4, 3, 3, 2];
+        const fw = w / 4;
+        const fh = h / 5;
+        for (let r = 0; r < 5; r++) {
+            const key = animKeys[r];
+            for (let c = 0; c < framesPerRow[r]; c++) {
+                const frameCanvas = document.createElement('canvas');
+                frameCanvas.width = fw;
+                frameCanvas.height = fh;
+                frameCanvas.getContext('2d').drawImage(img, c * fw, r * fh, fw, fh, 0, 0, fw, fh);
+                anims[key].push(frameCanvas);
+            }
+        }
+    }
+
+    if (anims.idle.length > 0) {
+        targetMap[keyId] = anims;
+        if (isHero) {
+            const badge = document.getElementById(`badge-${keyId}`);
+            if (badge) {
+                badge.textContent = 'PNG';
+                badge.classList.add('loaded');
+            }
+            const portrait = document.getElementById(`portrait-${keyId}`);
+            if (portrait && anims.idle[0]) {
+                portrait.innerHTML = '';
+                portrait.appendChild(anims.idle[0]);
+            }
+        }
+    }
+    if (callback) callback();
+}
+
+function mapFileToAssetSlot(file, img) {
+    const base = file.name.replace(/\.[^.]+$/, '').toLowerCase();
+    const heroIds = HEROES.map(h => h.id);
+    const enemyKeys = ['enemy_thug', 'enemy_bruiser', 'enemy_punk', 'boss1', 'boss2', 'boss3', 'boss4'];
+
+    if (heroIds.includes(base)) {
+        processAndSliceSpriteSheet(assets.heroSpriteSheets, base, img, true);
+        return true;
+    }
+    if (enemyKeys.includes(base)) {
+        processAndSliceSpriteSheet(assets.enemySpriteSheets, base, img, false);
+        return true;
+    }
+    for (let s = 0; s < STAGES.length; s++) {
+        for (let sub = 0; sub < 4; sub++) {
+            if (base === `stage${s + 1}_${sub + 1}`) {
+                assets.subBgs[`${s}_${sub}`] = img;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+document.getElementById('assetPicker').addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    let matched = 0;
+    let remaining = files.length;
+
+    files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                if (mapFileToAssetSlot(file, img)) matched++;
+                if (--remaining === 0) {
+                    document.getElementById('assetStatus').textContent = `Załadowano grafik: ${matched}/${files.length}`;
+                }
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+});
+
+function preloadAvailableAssets(callback) {
+    const enemyKeys = ['enemy_thug', 'enemy_bruiser', 'enemy_punk', 'boss1', 'boss2', 'boss3', 'boss4'];
+    let pending = HEROES.length + enemyKeys.length + STAGES.length * 4;
+    const done = () => { if (--pending <= 0 && callback) callback(); };
+
+    HEROES.forEach(h => {
+        loadSmartImage(h.basePath, (img) => processAndSliceSpriteSheet(assets.heroSpriteSheets, h.id, img, true, done), done);
+    });
+
+    enemyKeys.forEach(ek => {
+        loadSmartImage(`assets/${ek}`, (img) => processAndSliceSpriteSheet(assets.enemySpriteSheets, ek, img, false, done), done);
+    });
+
+    STAGES.forEach((st, sIdx) => {
+        st.subPaths.forEach((p, subIdx) => {
+            loadSmartImage(p, (img) => { assets.subBgs[`${sIdx}_${subIdx}`] = img; done(); }, done);
+        });
+    });
+}
+
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let gameRunning = false;
+let player, enemies = [], bullets = [], particles = [];
+let currentStage = 0, currentSubStage = 0;
+let cameraX = 0, levelWidth = 1600;
+let boss = null;
+let goPromptTimer = 0;
+const keys = { right: false, left: false, up: false, down: false };
+
+const FIXED_STEP = 1000 / 60;
+let lastFrameTime = 0;
+let accumulator = 0;
+
+function showMenuScreen() {
+    gameRunning = false;
+    canvas.style.display = 'none';
+    document.getElementById('menu').style.display = 'flex';
+}
+
+function startGame(forcedStage = 0, forcedSubStage = 0) {
+    ensureAudio();
+    document.getElementById('menu').style.display = 'none';
+    canvas.style.display = 'block';
+    gameRunning = true;
+    lastFrameTime = performance.now();
+    accumulator = 0;
+    initSubStage(forcedStage, forcedSubStage, true);
+    requestAnimationFrame(gameLoop);
+}
+
+function initSubStage(stageIdx, subStageIdx, resetScore = false) {
+    currentStage = stageIdx;
+    currentSubStage = subStageIdx;
+    cameraX = 0;
+    enemies = [];
+    bullets = [];
+    particles = [];
+    boss = null;
+    goPromptTimer = 0;
+
+    const bgImg = assets.subBgs[`${stageIdx}_${subStageIdx}`];
+    if (bgImg) {
+        const scale = 540 / bgImg.height;
+        levelWidth = Math.max(1260, Math.round(bgImg.width * scale));
+    } else {
+        levelWidth = 1500;
+    }
+
+    const hData = HEROES[selectedHeroIndex];
+    const prevHp = (!resetScore && player) ? Math.min(100, player.hp + 20) : 100;
+    const prevScore = (!resetScore && player) ? player.score : 0;
+
+    player = {
+        id: hData.id,
+        name: hData.name,
+        color: hData.style,
+        pants: hData.pants,
+        comboName: hData.comboName,
+        x: 80, y: 385,
+        w: 72, h: 112,
+        hp: prevHp, maxHp: 100,
+        score: prevScore,
+        facing: 1,
+        state: 'idle',
+        stateTimer: 0,
+        stateMaxTimer: 1
+    };
+
+    const isBossSubStage = (subStageIdx === 3);
+
+    if (!isBossSubStage) {
+        const waveCount = 4 + subStageIdx;
+        for (let i = 0; i < waveCount; i++) {
+            const ex = 420 + i * Math.floor((levelWidth - 520) / waveCount);
+            const ey = 355 + (i % 3) * 32;
+            const type = (i % 3 === 2) ? 'gunner' : (i === waveCount - 1 && subStageIdx >= 1 ? 'bruiser' : 'thug');
+            enemies.push(createEnemy(ex, ey, type));
+        }
+    } else {
+        enemies.push(createEnemy(460, 365, 'thug'));
+        enemies.push(createEnemy(680, 415, 'gunner'));
+
+        boss = createEnemy(levelWidth - 260, 390, 'boss');
+        boss.name = STAGES[stageIdx].bossName;
+        boss.spriteKey = STAGES[stageIdx].bossId;
+        enemies.push(boss);
+    }
+}
+
+function createEnemy(x, y, type) {
+    let spriteKey = 'enemy_thug';
+    if (type === 'bruiser') spriteKey = 'enemy_bruiser';
+    if (type === 'punk') spriteKey = 'enemy_punk';
+
+    return {
+        type: type,
+        spriteKey: spriteKey,
+        name: type === 'boss' ? STAGES[currentStage].bossName : type.toUpperCase(),
+        x: x, y: y,
+        w: type === 'boss' ? 88 : (type === 'bruiser' ? 76 : 64),
+        h: type === 'boss' ? 130 : (type === 'bruiser' ? 115 : 100),
+        hp: type === 'boss' ? 240 : (type === 'bruiser' ? 60 : 35),
+        maxHp: type === 'boss' ? 240 : (type === 'bruiser' ? 60 : 35),
+        speed: type === 'boss' ? 1.05 : (type === 'bruiser' ? 0.65 : 0.9),
+        state: 'idle',
+        stateTimer: 0,
+        stateMaxTimer: 1,
+        shootCooldown: 135,
+        facing: -1,
+        color: type === 'boss' ? '#991b1b' : (type === 'bruiser' ? '#4b5563' : '#374151'),
+        pants: '#111827'
+    };
+}
+
+window.addEventListener('keydown', e => {
+    if (!gameRunning) {
+        if (e.key === 'ArrowRight' || e.key === 'd') selectHero((selectedHeroIndex + 1) % HEROES.length);
+        if (e.key === 'ArrowLeft' || e.key === 'a') selectHero((selectedHeroIndex + HEROES.length - 1) % HEROES.length);
+        if (e.key === 'Enter' || e.key === ' ') startGame(0, 0);
+        return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+    if (e.key === 'ArrowLeft'  || e.key === 'a' || e.key === 'A') keys.left = true;
+    if (e.key === 'ArrowUp'    || e.key === 'w' || e.key === 'W') keys.up = true;
+    if (e.key === 'ArrowDown'  || e.key === 's' || e.key === 'S') keys.down = true;
+    if (e.key === 'z' || e.key === 'Z') triggerAttack('punch');
+    if (e.key === 'x' || e.key === 'X') triggerAttack('combo');
+    if (e.key === 'c' || e.key === 'C') triggerAttack('shoot');
+});
+
+window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+    if (e.key === 'ArrowLeft'  || e.key === 'a' || e.key === 'A') keys.left = false;
+    if (e.key === 'ArrowUp'    || e.key === 'w' || e.key === 'W') keys.up = false;
+    if (e.key === 'ArrowDown'  || e.key === 's' || e.key === 'S') keys.down = false;
+});
+
+function bindMobileBtn(id, actionKey, isAttack = false) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const start = (e) => {
+        e.preventDefault();
+        if (!gameRunning) {
+            if (actionKey === 'left') selectHero((selectedHeroIndex + HEROES.length - 1) % HEROES.length);
+            else if (actionKey === 'right') selectHero((selectedHeroIndex + 1) % HEROES.length);
+            else if (actionKey === 'up') selectHero((selectedHeroIndex + 2) % HEROES.length);
+            else if (actionKey === 'down') selectHero((selectedHeroIndex + 2) % HEROES.length);
+            else if (isAttack) startGame(0, 0);
+            return;
+        }
+        if (isAttack) triggerAttack(actionKey);
+        else keys[actionKey] = true;
+    };
+    const end = (e) => {
+        e.preventDefault();
+        if (!isAttack) keys[actionKey] = false;
+    };
+    btn.addEventListener('touchstart', start);
+    btn.addEventListener('touchend', end);
+    btn.addEventListener('mousedown', start);
+    btn.addEventListener('mouseup', end);
+}
+bindMobileBtn('btn-up', 'up');
+bindMobileBtn('btn-down', 'down');
+bindMobileBtn('btn-left', 'left');
+bindMobileBtn('btn-right', 'right');
+bindMobileBtn('btn-punch', 'punch', true);
+bindMobileBtn('btn-kick', 'combo', true);
+bindMobileBtn('btn-shoot', 'shoot', true);
+
+const menuBtn = document.getElementById('btn-menu-open');
+if (menuBtn) {
+    menuBtn.addEventListener('click', showMenuScreen);
+}
+
+function triggerAttack(type) {
+    if (player.state !== 'idle' && player.state !== 'walk') return;
+
+    const dur = type === 'combo' ? 32 : 22;
+    player.state = type;
+    player.stateTimer = dur;
+    player.stateMaxTimer = dur;
+
+    if (type === 'punch') {
+        playSound('hit', 180, 0.08);
+        checkHit(56, 12, false);
+    } else if (type === 'combo') {
+        playSound('combo', 240, 0.25);
+        const bothSides = (player.id === 'walker');
+        checkHit(84, 28, bothSides);
+        for (let i = 0; i < 8; i++) {
+            particles.push({
+                x: player.x + player.w / 2,
+                y: player.y + player.h / 2,
+                vx: (Math.random() - 0.5) * 7 + (bothSides ? 0 : player.facing * 3.5),
+                vy: (Math.random() - 0.5) * 4,
+                color: '#ffaa00', size: 6, age: 18
+            });
+        }
+    } else if (type === 'shoot') {
+        playSound('shoot', 700, 0.12);
+        bullets.push({
+            x: player.x + (player.facing === 1 ? player.w : 0),
+            y: player.y + player.h * 0.42,
+            vx: player.facing * 9.5,
+            fromPlayer: true
+        });
+    }
+}
+
+function checkHit(range, damage, bothSides = false) {
+    enemies.forEach(e => {
+        if (e.hp <= 0) return;
+        if (Math.abs((e.y + e.h) - (player.y + player.h)) < 34) {
+            const hitRight = (e.x >= player.x - 10 && e.x <= player.x + player.w + range);
+            const hitLeft  = (e.x + e.w <= player.x + player.w + 10 && e.x + e.w >= player.x - range);
+            const inRange = bothSides ? (hitRight || hitLeft) : (player.facing === 1 ? hitRight : hitLeft);
+
+            if (inRange) {
+                e.hp -= damage;
+                e.state = 'hit';
+                e.stateTimer = 14;
+                e.stateMaxTimer = 14;
+                e.x += (e.x >= player.x ? 1 : -1) * 12;
+                player.score += 100;
+
+                for (let i = 0; i < 5; i++) {
+                    particles.push({
+                        x: e.x + e.w / 2, y: e.y + e.h * 0.35,
+                        vx: (Math.random() - 0.5) * 4.5, vy: -1.5 - Math.random() * 2,
+                        color: '#ff3333', size: 6, age: 18
+                    });
+                }
+            }
+        }
+    });
+}
+
+function update() {
+    if (player.state === 'idle' || player.state === 'walk') {
+        let mx = 0, my = 0;
+        if (keys.right) { mx = 2.8; player.facing = 1; }
+        if (keys.left)  { mx = -2.8; player.facing = -1; }
+        if (keys.up)    my = -1.8;
+        if (keys.down)  my = 1.8;
+
+        player.x += mx;
+        player.y += my;
+        player.y = Math.max(325, Math.min(422, player.y));
+        player.state = (mx !== 0 || my !== 0) ? 'walk' : 'idle';
+    }
+
+    cameraX = Math.max(cameraX, player.x - 280);
+    cameraX = Math.min(cameraX, Math.max(0, levelWidth - 960));
+    player.x = Math.max(cameraX, Math.min(cameraX + 960 - player.w, player.x));
+
+    if (player.stateTimer > 0) {
+        player.stateTimer--;
+        if (player.stateTimer === 0) player.state = 'idle';
+    }
+
+    enemies.forEach(e => {
+        if (e.hp <= 0) return;
+        if (e.x - cameraX > 1020) return;
+
+        if (e.state === 'hit') {
+            e.stateTimer--;
+            if (e.stateTimer === 0) e.state = 'idle';
+            return;
+        }
+
+        const dx = player.x - e.x;
+        const dy = (player.y + player.h) - (e.y + e.h);
+        e.facing = dx > 0 ? 1 : -1;
+
+        if ((e.type === 'gunner' || (e.type === 'boss' && Math.abs(dx) > 220)) && Math.abs(dx) < 420 && Math.abs(dy) < 25) {
+            e.state = 'idle';
+            if (--e.shootCooldown <= 0) {
+                e.shootCooldown = e.type === 'boss' ? 120 : 160;
+                e.state = 'shoot';
+                e.stateTimer = 18;
+                e.stateMaxTimer = 18;
+                playSound('shoot', 500, 0.1);
+                bullets.push({
+                    x: e.x + (e.facing === 1 ? e.w : 0),
+                    y: e.y + e.h * 0.42,
+                    vx: e.facing * 6.2,
+                    fromPlayer: false
+                });
+            }
+            return;
+        }
+
+        if (Math.abs(dx) > 54 || Math.abs(dy) > 16) {
+            e.x += Math.sign(dx) * e.speed;
+            e.y += Math.sign(dy) * 0.6;
+            e.state = 'walk';
+        } else {
+            e.state = 'idle';
+            if (Math.random() < 0.014) {
+                e.state = 'punch';
+                e.stateTimer = 16;
+                e.stateMaxTimer = 16;
+                player.hp -= (e.type === 'boss' ? 7 : 4);
+                playSound('hit', 130, 0.06);
+                particles.push({ x: player.x + player.w / 2, y: player.y + 30, vx: -e.facing * 1.5, vy: -1.5, color: '#ffff00', size: 5, age: 14 });
+            }
+        }
+        if (e.stateTimer > 0 && --e.stateTimer === 0) e.state = 'idle';
+    });
+
+    bullets.forEach((b, idx) => {
+        b.x += b.vx;
+        if (b.x < cameraX - 20 || b.x > cameraX + 980) {
+            bullets.splice(idx, 1);
+            return;
+        }
+        if (!b.fromPlayer) {
+            if (Math.abs(b.x - (player.x + player.w / 2)) < 25 && Math.abs(b.y - (player.y + player.h * 0.45)) < 35) {
+                player.hp -= 7;
+                bullets.splice(idx, 1);
+            }
+        } else {
+            for (let e of enemies) {
+                if (e.hp > 0 && Math.abs(b.x - (e.x + e.w / 2)) < e.w / 2 && Math.abs(b.y - (e.y + e.h * 0.45)) < 45) {
+                    e.hp -= 16;
+                    e.state = 'hit';
+                    e.stateTimer = 12;
+                    e.stateMaxTimer = 12;
+                    player.score += 120;
+                    bullets.splice(idx, 1);
+                    break;
+                }
+            }
+        }
+    });
+
+    particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (--p.age <= 0) particles.splice(idx, 1);
+    });
+
+    if (player.hp <= 0) {
+        alert('GAME OVER! Spróbuj ponownie.');
+        showMenuScreen();
+        return;
+    }
+
+    const aliveEnemies = enemies.filter(e => e.hp > 0).length;
+
+    if (currentSubStage < 3 && aliveEnemies === 0) {
+        goPromptTimer++;
+        if (player.x >= levelWidth - player.w - 25) {
+            initSubStage(currentStage, currentSubStage + 1, false);
+            return;
+        }
+    }
+
+    if (currentSubStage === 3 && boss && boss.hp <= 0) {
+        gameRunning = false;
+        setTimeout(() => {
+            if (currentStage < STAGES.length - 1) {
+                alert(`STAGE ${currentStage + 1} (${STAGES[currentStage].name}) CLEARED! Boss ${boss.name} pokonany!`);
+                initSubStage(currentStage + 1, 0, false);
+                lastFrameTime = performance.now();
+                gameRunning = true;
+                requestAnimationFrame(gameLoop);
+            } else {
+                alert(`ZWYCIĘSTWO! Ukończyłeś wszystkie 4 światy! Wynik: ${player.score}`);
+                showMenuScreen();
+            }
+        }, 900);
+    }
+}
+
+function draw() {
+    ctx.clearRect(0, 0, 960, 540);
+
+    const bgImg = assets.subBgs[`${currentStage}_${currentSubStage}`];
+    if (bgImg) {
+        ctx.drawImage(bgImg, -cameraX, 0, levelWidth, 540);
+    } else {
+        ctx.fillStyle = STAGES[currentStage].sky;
+        ctx.fillRect(0, 0, 960, 355);
+
+        for (let i = 0; i < 10; i++) {
+            const bx = i * 260 - cameraX;
+            ctx.fillStyle = '#1f242d';
+            ctx.fillRect(bx, 85, 230, 270);
+            ctx.fillStyle = '#333b48';
+            ctx.fillRect(bx + 15, 105, 200, 230);
+        }
+
+        ctx.fillStyle = '#6b7280';
+        ctx.fillRect(0, 355, 960, 24);
+        ctx.fillStyle = STAGES[currentStage].road;
+        ctx.fillRect(0, 379, 960, 161);
+    }
+
+    const renderList = [
+        { actor: player, sheet: assets.heroSpriteSheets[player.id] },
+        ...enemies.filter(e => e.hp > 0).map(e => ({
+            actor: e,
+            sheet: assets.enemySpriteSheets[e.spriteKey] || null
+        }))
+    ].sort((a, b) => (a.actor.y + a.actor.h) - (b.actor.y + b.actor.h));
+
+    renderList.forEach(item => drawActor(item.actor, item.sheet));
+
+    bullets.forEach(b => {
+        ctx.fillStyle = b.fromPlayer ? '#ffdd00' : '#ff4444';
+        ctx.fillRect(b.x - cameraX, b.y, 12, 4);
+    });
+
+    particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - cameraX, p.y, p.size, p.size);
+    });
+
+    if (goPromptTimer > 0 && Math.floor(goPromptTimer / 22) % 2 === 0) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+        ctx.fillRect(790, 90, 145, 42);
+        ctx.strokeStyle = '#ffaa00';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(790, 90, 145, 42);
+        ctx.fillStyle = '#ffdd00';
+        ctx.font = 'bold 22px monospace';
+        ctx.fillText('GO  ➔', 815, 118);
+    }
+
+    ctx.fillStyle = 'rgba(0,0,0,0.85)';
+    ctx.fillRect(0, 0, 960, 56);
+
+    ctx.fillStyle = '#600';
+    ctx.fillRect(20, 32, 200, 14);
+    ctx.fillStyle = '#22c55e';
+    ctx.fillRect(20, 32, Math.max(0, (player.hp / player.maxHp) * 200), 14);
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText(player.name.toUpperCase(), 20, 22);
+    ctx.fillStyle = '#ffaa00';
+    ctx.fillText(`SCORE: ${player.score}`, 245, 22);
+    ctx.fillStyle = '#ccc';
+    ctx.fillText(`COMBO: ${player.comboName.toUpperCase()}`, 245, 44);
+
+    ctx.fillStyle = '#fff';
+    ctx.fillText(STAGES[currentStage].subNames[currentSubStage], 490, 22);
+    ctx.fillStyle = '#ff5555';
+    ctx.fillText(`WORLD ${currentStage + 1}/4 • SUB ${currentSubStage + 1}/4`, 490, 44);
+
+    if (currentSubStage === 3 && boss && boss.hp > 0 && boss.x - cameraX < 960) {
+        ctx.fillStyle = '#600';
+        ctx.fillRect(745, 32, 195, 14);
+        ctx.fillStyle = '#d946ef';
+        ctx.fillRect(745, 32, Math.max(0, (boss.hp / boss.maxHp) * 195), 14);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(`BOSS: ${boss.name.toUpperCase()}`, 745, 22);
+    }
+}
+
+function drawActor(actor, spriteSheet = null) {
+    ctx.save();
+    const drawX = actor.x - cameraX;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(drawX + actor.w / 2, actor.y + actor.h - 3, actor.w * 0.42, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (spriteSheet) {
+        let animSet = spriteSheet.idle;
+        if (actor.state === 'walk' && spriteSheet.walk.length) animSet = spriteSheet.walk;
+        if (actor.state === 'punch' && spriteSheet.punch.length) animSet = spriteSheet.punch;
+        if (actor.state === 'combo' && spriteSheet.combo.length) animSet = spriteSheet.combo;
+        if (actor.state === 'shoot' && spriteSheet.shoot.length) animSet = spriteSheet.shoot;
+        if (actor.state === 'hit' && spriteSheet.combo.length && actor.type) animSet = spriteSheet.combo;
+
+        let f = Math.floor(Date.now() / 190) % animSet.length;
+        if (actor.state === 'punch' || actor.state === 'combo' || actor.state === 'shoot') {
+            const maxT = actor.stateMaxTimer || 22;
+            const progress = Math.max(0, (maxT - actor.stateTimer) / maxT);
+            f = Math.min(animSet.length - 1, Math.floor(progress * animSet.length));
+        }
+
+        const frame = animSet[f];
+        const scale = actor.h / frame.height;
+        const renderW = frame.width * scale;
+        const renderH = actor.h;
+        const centerX = drawX + actor.w / 2;
+        const renderX = centerX - renderW / 2;
+
+        if (actor.facing === -1) {
+            ctx.translate(renderX + renderW, actor.y);
+            ctx.scale(-1, 1);
+            ctx.drawImage(frame, 0, 0, renderW, renderH);
+        } else {
+            ctx.drawImage(frame, renderX, actor.y, renderW, renderH);
+        }
+    } else {
+        const walkBob = actor.state === 'walk' ? Math.sin(Date.now() / 110) * 3 : 0;
+        const y0 = actor.y + walkBob;
+
+        ctx.fillStyle = actor.pants || '#1e293b';
+        ctx.fillRect(drawX + 14, y0 + actor.h * 0.55, 14, actor.h * 0.42);
+        ctx.fillRect(drawX + actor.w - 28, y0 + actor.h * 0.55, 14, actor.h * 0.42);
+
+        ctx.fillStyle = actor.state === 'hit' ? '#ffffff' : actor.color;
+        ctx.fillRect(drawX + 10, y0 + actor.h * 0.22, actor.w - 20, actor.h * 0.36);
+
+        ctx.fillStyle = '#f1c27d';
+        ctx.fillRect(drawX + 20, y0 + 4, actor.w - 40, actor.h * 0.18);
+
+        ctx.fillStyle = '#3b2314';
+        ctx.fillRect(drawX + 18, y0 + 2, actor.w - 36, 7);
+
+        if (actor.state === 'punch') {
+            ctx.fillStyle = '#f1c27d';
+            const px = actor.facing === 1 ? drawX + actor.w - 10 : drawX - 24;
+            ctx.fillRect(px, y0 + actor.h * 0.3, 34, 12);
+        } else if (actor.state === 'combo') {
+            ctx.fillStyle = '#ffaa00';
+            const kx = actor.facing === 1 ? drawX + actor.w - 8 : drawX - 36;
+            ctx.fillRect(kx, y0 + actor.h * 0.45, 44, 15);
+        } else if (actor.state === 'shoot') {
+            ctx.fillStyle = '#111';
+            const gx = actor.facing === 1 ? drawX + actor.w - 6 : drawX - 18;
+            ctx.fillRect(gx, y0 + actor.h * 0.32, 24, 9);
+        }
+    }
+    ctx.restore();
+}
+
+function gameLoop(now) {
+    if (!gameRunning) return;
+    const elapsed = Math.min(100, now - lastFrameTime);
+    lastFrameTime = now;
+    accumulator += elapsed;
+
+    while (accumulator >= FIXED_STEP) {
+        update();
+        accumulator -= FIXED_STEP;
+    }
+
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    if (window.location.protocol === 'content:') {
+        document.getElementById('pathWarn').style.display = 'block';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const heroParam = params.get('hero');
+    const stageParam = parseInt(params.get('stage'), 10);
+    const subParam = parseInt(params.get('sub'), 10);
+
+    if (heroParam) {
+        const idx = HEROES.findIndex(h => h.id === heroParam.toLowerCase());
+        if (idx !== -1) selectHero(idx);
+    }
+
+    preloadAvailableAssets(() => {
+        if (!isNaN(stageParam) && stageParam >= 1 && stageParam <= STAGES.length) {
+            const subIdx = (!isNaN(subParam) && subParam >= 1 && subParam <= 4) ? subParam - 1 : 0;
+            startGame(stageParam - 1, subIdx);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
