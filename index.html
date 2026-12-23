@@ -421,9 +421,9 @@ function sysFrame(id,src,title,allow){const r=h('div','pt'),f=document.createEle
  new ResizeObserver(fitF).observe(r);addEventListener('resize',()=>setTimeout(fitF,60));
  addEventListener('blur',()=>{if(document.activeElement===f)fo(id)});return r}
 const sysPaint=id=>sysFrame(id,'paint.html','Deluxe Paint'),sysPrompt=id=>sysFrame(id,'promptmaker.html','Prompt Maker','clipboard-write');
-const sysBlekitni=id=>sysFrame(id,'gks_b_kitni_kielce_oficjalna_strona_www_aweb_amiga_1997.html','GKS Błękitni Kielce');
-const sysArcade=id=>sysFrame(id,'gemini-code-1798051632589.html','Last Arcade Action');
-const sysTurboRush=id=>sysFrame(id,'Turbo Rush Challenge.html','Turbo Rush Challenge');
+const sysBlekitni=id=>sysFrame(id,'blekitni_kielce_amiga.html','GKS Błękitni Kielce');
+const sysArcade=id=>sysFrame(id,'last_action.html','Last Arcade Action');
+const sysTurboRush=id=>sysFrame(id,'turbo_rush.html','Turbo Rush Challenge');
 addEventListener('message',e=>{if(e.data&&e.data.dpaint==='quit'){const it=S.it.find(i=>i.k==='paint');if(it)closeW(it.id)}});
 addEventListener('pointerdown',()=>document.body.classList.add('drag'),true);
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>document.body.classList.remove('drag'),true));
@@ -446,4 +446,4 @@ boot();
 </html>
 ```[cite: 1, 2, 3, 4]
 
-Upewnij się tylko, że wszystkie cztery pliki leżą w tym samym katalogu pod dokładnie tymi nazwami: `index.html`, `gks_b_kitni_kielce_oficjalna_strona_www_aweb_amiga_1997.html`, `gemini-code-1798051632589.html` i `Turbo Rush Challenge.html`.
+Upewnij się tylko, że wszystkie cztery pliki leżą w tym samym katalogu pod dokładnie tymi nazwami: `index.html`, `blekitni_kielce_amiga.html`, `last_action.html` i `turbo_rush.html`.
