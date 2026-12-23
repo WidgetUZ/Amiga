@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GKS Błękitni Kielce (1945-2000) — Strona Klubowa [AWeb 3.0 / AmigaOS]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       AMIGA WORKBENCH 1.3 BLUE MONOCHROME & PRESS START 2P RETRO STYLING
+       Zoptymalizowana do wyświetlania wewnątrz okna przeglądarki Workbench
+       ===================================================================== */
+    :root {
+      --wb-blue-bg: #0055aa;
+      --wb-blue-deep: #002255;
+      --wb-blue-mid: #003b7a;
+      --wb-blue-light: #3388dd;
+      --wb-blue-pale: #b8d8f8;
+      --wb-white: #ffffff;
+      --wb-black: #000000;
+      --wb-orange: #ff8800;
+      --font-pixel: "Press Start 2P", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--wb-blue-bg);
+      /* Klasyczny szachownicowy dithering Amiga Workbench 1.3 Blue */
+      background-image:
+        linear-gradient(45deg, #004488 25%, transparent 25%),
+        linear-gradient(-45deg, #004488 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #004488 75%),
+        linear-gradient(-45deg, transparent 75%, #004488 75%);
+      background-size: 4px 4px;
+      background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+      color: var(--wb-white);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Opcjonalny efekt linii skanowania monitora Commodore 1084S */
+    body.crt-lines::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 10, 30, 0.25) 50%);
+      background-size: 100% 3px;
+    }
+
+    /* Główny kontener dopasowany do okna przeglądarki Amiga */
+    .page-wrapper {
+      max-width: 800px;
+      margin: 6px auto;
+      padding: 6px;
+      background: var(--wb-blue-bg);
+      border: 2px solid var(--wb-white);
+      box-shadow: 3px 3px 0px var(--wb-black);
+    }
+
+    /* Klasyczne ramki Amiga Workbench 1.3 (Niebiesko-Biało-Czarne) */
+    .wb-outset {
+      background: var(--wb-blue-mid);
+      border: 2px solid var(--wb-white);
+      box-shadow: 2px 2px 0px var(--wb-black);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .wb-inset {
+      background: var(--wb-blue-deep);
+      border: 2px solid var(--wb-black);
+      outline: 1px solid var(--wb-blue-light);
+      padding: 8px;
+      margin-bottom: 8px;
+      color: var(--wb-white);
+    }
+
+    .wb-white-box {
+      background: var(--wb-blue-deep);
+      border: 2px solid var(--wb-blue-light);
+      padding: 8px;
+      margin-bottom: 8px;
+      color: var(--wb-white);
+    }
+
+    /* Pasek informacyjny przeglądarki AWeb (wewnątrz strony) */
+    .aweb-banner {
+      background: var(--wb-white);
+      color: var(--wb-blue-bg);
+      border: 2px solid var(--wb-black);
+      padding: 5px 8px;
+      font-size: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Nagłówek strony WWW w klimacie Workbench 1.3 */
+    .site-header {
+      background: var(--wb-blue-deep);
+      color: var(--wb-white);
+      border: 2px solid var(--wb-white);
+      box-shadow: 2px 2px 0px var(--wb-black);
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest-frame {
+      background: var(--wb-blue-bg);
+      border: 2px solid var(--wb-white);
+      padding: 4px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .crest-frame canvas {
+      display: block;
+      background: var(--wb-blue-bg);
+    }
+
+    .header-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 13px;
+      font-weight: normal;
+      color: var(--wb-white);
+      text-shadow: 2px 2px 0px var(--wb-black);
+      margin: 0 0 6px 0;
+      line-height: 1.5;
+    }
+
+    .header-subtitle {
+      font-size: 8px;
+      color: var(--wb-blue-pale);
+      margin: 0 0 8px 0;
+      line-height: 1.6;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 8px;
+    }
+
+    .led-counter {
+      background: var(--wb-black);
+      color: var(--wb-orange);
+      border: 2px solid var(--wb-white);
+      padding: 4px 6px;
+      letter-spacing: 1px;
+    }
+
+    .aweb-badge {
+      background: var(--wb-blue-bg);
+      color: var(--wb-white);
+      border: 2px solid var(--wb-white);
+      padding: 4px 6px;
+    }
+
+    /* Pasek nawigacji (przyciski Amiga Workbench 1.3) */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: var(--wb-blue-deep);
+      border: 2px solid var(--wb-white);
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+
+    .wb-btn {
+      background: var(--wb-blue-bg);
+      color: var(--wb-white);
+      border: 2px solid var(--wb-white);
+      box-shadow: 1px 1px 0px var(--wb-black);
+      padding: 5px 7px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      line-height: 1.3;
+    }
+
+    .wb-btn:hover {
+      background: var(--wb-blue-light);
+      color: var(--wb-white);
+    }
+
+    .wb-btn:active, .wb-btn.active {
+      background: var(--wb-white);
+      color: var(--wb-blue-bg);
+      border: 2px solid var(--wb-orange);
+      box-shadow: none;
+    }
+
+    /* Pasek aktualności / Marquee z lat 90. */
+    .retro-marquee {
+      background: var(--wb-black);
+      color: var(--wb-orange);
+      border: 2px solid var(--wb-white);
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      font-size: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .retro-marquee span {
+      display: inline-block;
+      animation: scroll-left 30s linear infinite;
+    }
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Nagłówki sekcji (Biały pasek tytułowy Workbench 1.3 z niebieskim tekstem) */
+    .sec-bar {
+      background: var(--wb-white);
+      color: var(--wb-blue-bg);
+      border: 2px solid var(--wb-black);
+      padding: 5px 7px;
+      font-size: 9px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* Siatka strony głównej */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Kartka z kalendarza w niebieskim trybie mono Amiga */
+    .cal-sheet {
+      background: var(--wb-blue-deep);
+      border: 2px solid var(--wb-white);
+      box-shadow: 2px 2px 0 var(--wb-black);
+    }
+
+    .cal-header {
+      background: var(--wb-white);
+      color: var(--wb-blue-bg);
+      padding: 6px 8px;
+      text-align: center;
+      border-bottom: 2px solid var(--wb-black);
+      font-size: 8px;
+    }
+
+    .cal-day-big {
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--wb-orange);
+      text-align: center;
+      margin: 8px 0 4px 0;
+      text-shadow: 2px 2px 0 var(--wb-black);
+    }
+
+    .cal-meta {
+      text-align: center;
+      font-size: 7.5px;
+      color: var(--wb-blue-pale);
+      border-bottom: 1px dashed var(--wb-blue-light);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cal-extra-box {
+      background: #001a44;
+      border: 1px solid var(--wb-blue-light);
+      padding: 5px 6px;
+      margin-top: 6px;
+      font-size: 7px;
+      line-height: 1.55;
+      color: var(--wb-blue-pale);
+    }
+
+    .cal-meta {
+      text-align: center;
+      font-size: 7.5px;
+      color: var(--wb-blue-pale);
+      border-bottom: 1px dashed var(--wb-blue-light);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* Tabele danych w stylu Workbench Blue Mono */
+    table.retro-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--wb-blue-deep);
+      color: var(--wb-white);
+      font-size: 8px;
+      margin-bottom: 6px;
+    }
+
+    table.retro-table th {
+      background: var(--wb-white);
+      color: var(--wb-blue-bg);
+      border: 1px solid var(--wb-black);
+      padding: 5px 6px;
+      text-align: left;
+    }
+
+    table.retro-table td {
+    .iff-viewer-box canvas,
+    .iff-viewer-box img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--wb-blue-light);
+    }
+
+    .iff-scanlines-wrap {
+      position: relative;
+      display: block;
+    }
+
+    .iff-scanlines-wrap.scanlines::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 8, 24, 0.28) 50%);
+      background-size: 100% 3px;
+    }
+
+    .iff-blue-mono {
+      filter: grayscale(100%) sepia(100%) hue-rotate(180deg) saturate(300%) contrast(1.1);
+    }
+
+    .iff-high-contrast {
+      filter: contrast(1.2) saturate(1.15);
+    }
+
+    /* Ukrywanie nieaktywnych sekcji */
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    /* Formularz Księgi Gości */
+    .retro-input {
+      background: var(--wb-black);
+      color: var(--wb-white);
+      border: 2px solid var(--wb-white);
+      padding: 5px 6px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      width: 100%;
+    }
+
+    .retro-input::placeholder {
+      color: var(--wb-blue-light);
+    }
+
+    .site-footer {
+      background: var(--wb-blue-deep);
+      color: var(--wb-blue-pale);
+      border: 2px solid var(--wb-white);
+      padding: 8px;
+      text-align: center;
+      font-size: 7.5px;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Górny pasek stanu połączenia AmigaTCP / AWeb -->
+    <div class="aweb-banner">
+      <span>AMIGA WORKBENCH 1.3 • http://www.blekitni.kielce.pl</span>
+      <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+        <button class="wb-btn" style="padding:2px 5px; font-size:7px;" onclick="toggleCrestPalette()">
+          Herb: <span id="crest-pal-label">WB-MONO</span>
+        </button>
+        <button class="wb-btn" style="padding:2px 5px; font-size:7px;" onclick="document.body.classList.toggle('crt-lines')">
+          CRT
+        </button>
+      </div>
+    </div>
+
+    <!-- Nagłówek WWW z dokładnym pikselowym herbem GKS Błękitni Kielce -->
+    <header class="site-header">
+      <div class="crest-frame">
+        <canvas id="blekitni-crest-canvas" width="136" height="156" title="Herb GKS Błękitni Kielce"></canvas>
+        <span style="font-size:7px; color:#fff; margin-top:4px;">GKS_HERB.IFF</span>
+      </div>
+
+      <div class="header-info">
+        <h1 class="header-title">GKS BŁĘKITNI KIELCE<br/>ARCHIWUM KLUBOWE (1945-2000)</h1>
+        <p class="header-subtitle">
+          STADION UL. ŚCIEGIENNEGO 8, KIELCE<br/>SEKCJA PIŁKI NOŻNEJ • II LIGA PAŃSTWOWA
+        </p>
+        <div class="header-badges">
+          <span class="led-counter">LICZNIK: <span id="visit-counter">004819</span></span>
+          <span class="aweb-badge">AWEB 3.0 / OCS BLUE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pasek nawigacji (przyciski Workbench) -->
+    <nav class="nav-bar" aria-label="Nawigacja strony">
+      <button class="wb-btn active" data-tab="home" onclick="switchPage('home', this)">[ GŁÓWNA ]</button>
+      <button class="wb-btn" data-tab="history" onclick="switchPage('history', this)">[ HISTORIA ]</button>
+      <button class="wb-btn" data-tab="squads" onclick="switchPage('squads', this)">[ SKŁADY ]</button>
+      <button class="wb-btn" data-tab="matches" onclick="switchPage('matches', this)">[ MECZE ]</button>
+      <button class="wb-btn" data-tab="gallery" onclick="switchPage('gallery', this)">[ GALERIA IFF ]</button>
+      <button class="wb-btn" data-tab="calendar" onclick="switchPage('calendar', this)">[ KALENDARZ ]</button>
+      <button class="wb-btn" data-tab="guestbook" onclick="switchPage('guestbook', this)">[ KSIĘGA GOŚCI ]</button>
+    </nav>
+
+    <!-- Pasek wiadomości z lat 90. -->
+    <div class="retro-marquee">
+      <span>
+        *** WITAMY NA STRONIE GKS BŁĘKITNI KIELCE W SYSTEMIE AMIGA WORKBENCH! *** STADION PRZY UL. ŚCIEGIENNEGO 8 *** 18 SEZONÓW W II LIDZE *** 12 DRUGOLIGOWYCH DERBÓW KIELC Z KORONĄ *** ZDJĘCIE DRUŻYNY GKS BŁĘKITNI KIELCE (ZESPOL_1992.IFF) DOSTĘPNE W GALERII ***
+      </span>
+    </div>
+
+    <!-- ===================================================================
+         SEKCJA 1: STRONA GŁÓWNA (ZDJĘCIE DRUŻYNY BŁĘKITNYCH + KARTKA Z KALENDARZA)
+         =================================================================== -->
+    <section id="sec-home" class="page-section active">
+      <!-- Wyróżnione spikselowane zdjęcie drużyny Błękitnych Kielce -->
+      <div class="wb-outset">
+        <div class="sec-bar">
+      <!-- Wyróżnione zdjęcie drużyny Błękitnych Kielce -->
+      <div class="wb-outset">
+        <div class="iff-viewer-box" style="margin-bottom:0;">
+          <img id="home-team-gif" src="Gemini_Generated_Gif_17f2cec017d693c0.gif" alt="GKS Błękitni Kielce 1992" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Lewa kolumna: Powitanie i wizytówka klubu -->
+        <div>
+          <div class="wb-outset">
+            <div class="sec-bar">
+              <span>■ WITAJ KIBICU BŁĘKITNYCH!</span>
+              <span>1945-2000</span>
+            </div>
+            <div class="wb-white-box" style="margin-bottom:6px;">
+              <p style="margin-top:0;">
+                Witamy na stronach <strong>Gwardyjskiego Klubu Sportowego „Błękitni” Kielce</strong> — wielosekcyjnej legendy Kielecczyzny, założonej w <strong>kwietniu 1945 roku</strong>.
+              </p>
+              <p>
+                Sercem klubu był stadion przy <strong>ul. ks. Piotra Ściegiennego 8</strong> ze słynnym pawilonem, betonową wieżą zegarowo-spikerską oraz wałami ziemnymi. Piłkarze Błękitnych rozegrali <strong>18 sezonów w II lidze</strong> oraz 12 drugoligowych derbów Kielc z Koroną.
+              </p>
+              <p style="margin-bottom:0;">
+                <strong>Barwy klubowe:</strong> biało-błękitne.
+              </p>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="wb-btn" onclick="switchPage('matches')">DERBY 1:0 »</button>
+              <button class="wb-btn" onclick="switchPage('gallery')">GALERIA IFF »</button>
+            </div>
+          </div>
+
+          <div class="wb-outset" style="margin-bottom:0;">
+            <div class="sec-bar"><span>■ METRYCZKA KLUBU</span></div>
+            <table class="retro-table" style="margin-bottom:0;">
+              <tr><td><strong>Nazwa:</strong></td><td>GKS Błękitni Kielce</td></tr>
+              <tr><td><strong>Założony:</strong></td><td>kwiecień 1945 (Partyzant)</td></tr>
+              <tr><td><strong>Stadion:</strong></td><td>ul. Ściegiennego 8, Kielce</td></tr>
+              <tr><td><strong>II Liga:</strong></td><td>18 sezonów (1949–1995)</td></tr>
+              <tr><td><strong>Puchar PL:</strong></td><td>1/4 finału (1953/54)</td></tr>
+              <tr><td><strong>Koniec:</strong></td><td>31.03.2000 (fuzja z Koroną)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: Kartka z kalendarza -->
+        <div>
+          <div class="wb-outset" style="margin-bottom:0;">
+            <div class="sec-bar">
+              <span>■ KARTKA Z KALENDARZA</span>
+              <div>
+                <button class="wb-btn" style="padding:2px 6px;" onclick="changeCalendar(-1)">◀</button>
+                <button class="wb-btn" style="padding:2px 6px;" onclick="changeCalendar(1)">▶</button>
+              </div>
+            </div>
+            <div id="home-calendar-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKCJA 2: HISTORIA KLUBU (1945–2000)
+         =================================================================== -->
+    <section id="sec-history" class="page-section">
+      <div class="wb-outset">
+        <div class="sec-bar">
+          <span>■ KRONIKA GKS BŁĘKITNI KIELCE (1945 – 2000)</span>
+          <span>HISTORIA.TXT</span>
+        </div>
+
+        <div class="wb-white-box" style="margin-bottom:0;">
+          <h3 style="margin:0 0 6px 0; color:#ff8800; border-bottom:1px solid #3388dd; padding-bottom:4px;">1. Narodziny w 1945 roku: od „Partyzanta” do „Błękitnych”</h3>
+          <p style="margin:0 0 10px 0;">
+            Klub został założony w <strong>kwietniu 1945 roku</strong> tuż po zakończeniu działań wojennych w Kielcach jako <strong>Klub Sportowy „Partyzant” Kielce</strong>. Siedzibą stał się stadion przy ul. Ściegiennego 8, wybudowany jeszcze przed II wojną światową. W 1949 roku klub przyjął nazwę „Gwardia”, a następnie otrzymał historyczny szyld <strong>Gwardyjskiego Klubu Sportowego „Błękitni” Kielce</strong>.
+          </p>
+
+          <h3 style="margin:0 0 6px 0; color:#ff8800; border-bottom:1px solid #3388dd; padding-bottom:4px;">2. Wielosekcyjna potęga Kielecczyzny</h3>
+          <p style="margin:0 0 10px 0;">
+            Przez dziesięciolecia Błękitni byli najsilniejszym klubem wielosekcyjnym w regionie świętokrzyskim. Obok piłkarzy nożnych sławę klubowi przynosili bokserzy z trzykrotnym mistrzem Europy i brązowym medalistą olimpijskim <strong>Leszkiem Drogoszem</strong> na czele, judoczki (m.in. Beata Maksymow), tenisiści występujący w I lidze oraz lekkoatleci. W Pucharze Polski piłkarze dotarli do <strong>ćwierćfinału (1953/54)</strong>, a 6 lipca 1967 r. nasz stadion gościł finał Pucharu Polski (Wisła Kraków – Raków Częstochowa 2:0).
+          </p>
+
+          <h3 style="margin:0 0 6px 0; color:#ff8800; border-bottom:1px solid #3388dd; padding-bottom:4px;">3. 18 sezonów w II lidze i Wielkie Derby Kielc</h3>
+          <p style="margin:0 0 10px 0;">
+            Zespół piłkarski spędził łącznie <strong>18 sezonów na zapleczu Ekstraklasy</strong> (1949, 1951–1955, 1978/79, 1980/81–1985/86, 1987/88 oraz 1991/92–1994/95). W latach 1984–1993 na szczeblu II ligi rozegrano <strong>12 historycznych derbów Kielc</strong> pomiędzy Błękitnymi a Koroną. Na stadionie przy ul. Ściegiennego 8 z charakterystycznym pawilonem i betonową wieżą zasiadało po kilkanaście tysięcy widzów.
+          </p>
+
+          <h3 style="margin:0 0 6px 0; color:#ff8800; border-bottom:1px solid #3388dd; padding-bottom:4px;">4. 31 marca 2000: Koniec epoki i fuzja z Koroną</h3>
+          <p style="margin:0;">
+            W drugiej połowie lat 90. klub występował w III lidze. <strong>31 marca 2000 roku</strong> sekcja piłkarska GKS Błękitni Kielce została rozwiązana, a na bazie połączenia z MKS Korona utworzono Kielecki Klub Piłkarski Korona Kielce.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKCJA 3: KADRA I SKŁADY HISTORYCZNE
+         =================================================================== -->
+    <section id="sec-squads" class="page-section">
+      <div class="wb-outset">
+        <div class="sec-bar">
+          <span>■ KADRA I SKŁADY HISTORYCZNE GKS BŁĘKITNI</span>
+          <span>SKLADY.DIR</span>
+        </div>
+
+        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="wb-btn active" id="btn-sq-91" onclick="showSquad('1991-93', this)">II LIGA (1991–1993)</button>
+          <button class="wb-btn" id="btn-sq-80" onclick="showSquad('1984-88', this)">LATA 80. (1984–1988)</button>
+          <button class="wb-btn" id="btn-sq-99" onclick="showSquad('1999-00', this)">SEZON 1999/2000</button>
+        </div>
+
+        <div id="squad-table-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKCJA 4: MECZE, WYNIKI I OPISY SPOTKAŃ
+         =================================================================== -->
+    <section id="sec-matches" class="page-section">
+      <div class="wb-outset">
+        <div class="sec-bar">
+          <span>■ KRONIKA REDAKTORSKA MECZÓW & TABELA II LIGI</span>
+          <span>PRASA KIELECKA</span>
+        </div>
+
+        <div class="wb-inset">
+          <strong>Tabela II ligi (grupa wschodnia) — Sezon 1991/92:</strong>
+          <table class="retro-table" style="margin-top:6px; margin-bottom:0;">
+            <thead>
+              <tr><th>Poz.</th><th>Klub</th><th>M</th><th>Pkt</th><th>Bramki</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.</td><td>Siarka Tarnobrzeg (A)</td><td>34</td><td>44</td><td>46:24</td></tr>
+              <tr><td>2.</td><td>Jagiellonia Białystok (A)</td><td>34</td><td>43</td><td>53:28</td></tr>
+              <tr><td>3.</td><td>Górnik Konin</td><td>34</td><td>39</td><td>38:30</td></tr>
+              <tr><td>4.</td><td>Petrochemia Płock</td><td>34</td><td>39</td><td>41:34</td></tr>
+              <tr><td>5.</td><td>Stal Rzeszów</td><td>34</td><td>38</td><td>44:35</td></tr>
+              <tr class="club-row"><td>6.</td><td>GKS BŁĘKITNI KIELCE</td><td>34</td><td>37</td><td>36:33</td></tr>
+              <tr><td>7.</td><td>Polonia Warszawa</td><td>34</td><td>36</td><td>37:32</td></tr>
+              <tr><td>8.</td><td>Avia Świdnik</td><td>34</td><td>36</td><td>35:34</td></tr>
+              <tr><td>9.</td><td>GKS Bełchatów</td><td>34</td><td>36</td><td>34:35</td></tr>
+              <tr><td>10.</td><td>MKS Korona Kielce</td><td>34</td><td>35</td><td>33:36</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wb-white-box">
+          <div style="background:#ffffff; color:#0055aa; padding:4px 6px; margin-bottom:6px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+            <span>24.10.1991 • II LIGA (GR. WSCHODNIA)</span>
+            <span>KOLEJKA 13</span>
+          </div>
+          <h4 style="margin:0 0 5px 0; color:#ff8800;">„Ściegiennego zdobyte!” — GKS Błękitni Kielce – MKS Korona Kielce 1:0 (1:0)</h4>
+          <p style="font-size:7.5px; margin:0 0 6px 0; color:#b8d8f8;">
+            Stadion ul. Ściegiennego 8 • Widzów: ok. 8 000 • Bramka: 1:0 (34')
+          </p>
+          <p style="margin:0 0 6px 0;">
+            <em>Korespondencja własna:</em> Jesienne derby Kielc przyciągnęły na wały ziemne i pod betonową wieżę przy Ściegiennego komplet widzów. Od pierwszego gwizdka gospodarze narzucili twardy, konsekwentny pressing w środku pola, gdzie rządzili Zbigniew Wachowicz i Mirosław Kalita. Decydujący cios padł w 34. minucie po oskrzydlającej akcji prawą stroną i precyzyjnym wykończeniu w polu karnym. Po przerwie Korona rzuciła wszystkie siły do odrabiania strat, lecz świetnie dysponowany bramkarz Jacek Bąk oraz blok obronny Błękitnych zachowali czyste konto do ostatniego gwizdka.
+          </p>
+          <div style="font-size:7px; color:#ff8800;">Skład Błękitnych: Bąk – Parzyszek, Wachowicz, Wcisło, Różycki – Kalita, Kozubek, Bilski, Brzozowski – Zięcik, Kępa.</div>
+        </div>
+
+        <div class="wb-white-box">
+          <div style="background:#ffffff; color:#0055aa; padding:4px 6px; margin-bottom:6px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+            <span>WIOSNA 1992 • II LIGA (GR. WSCHODNIA)</span>
+            <span>MECZ O GÓRNĄ SZÓSTKĘ</span>
+          </div>
+          <h4 style="margin:0 0 5px 0; color:#ff8800;">„Błękitny walec na Ściegiennego” — GKS Błękitni – GKS Bełchatów 2:1 (1:1)</h4>
+          <p style="font-size:7.5px; margin:0 0 6px 0; color:#b8d8f8;">
+            Stadion ul. Ściegiennego 8 • Widzów: ok. 4 200 • Bramki: Zięcik (22'), Kozubek (74')
+          </p>
+          <p style="margin:0 0 6px 0;">
+            <em>Z notatnika sprawozdawcy:</em> Bardzo żywe widowisko z udziałem dwóch czołowych drużyn zaplecza Ekstraklasy. Kielczanie objęli prowadzenie w 22. minucie, gdy Krzysztof Zięcik wykorzystał zamieszanie pod bramką gości. Bełchatowianie wyrównali tuż przed przerwą, ale w drugiej połowie koncert gry rozegrał Dariusz Kozubek. Jego rajd lewym skrzydłem w 74. minucie i płaski strzał przy słupku wprawiły trybuny przy Ściegiennego w euforię, zapewniając Błękitnym komplet punktów.
+          </p>
+          <div style="font-size:7px; color:#ff8800;">Bohater meczu: Dariusz Kozubek (gol i asysta).</div>
+        </div>
+
+        <div class="wb-white-box">
+          <div style="background:#ffffff; color:#0055aa; padding:4px 6px; margin-bottom:6px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+            <span>JESIEŃ 1985 • II LIGA</span>
+            <span>KLASYK ŚCIEGIENNEGO</span>
+          </div>
+          <h4 style="margin:0 0 5px 0; color:#ff8800;">„Lekcja skuteczności dla faworyta” — GKS Błękitni – Motor Lublin 2:0 (1:0)</h4>
+          <p style="font-size:7.5px; margin:0 0 6px 0; color:#b8d8f8;">
+            Stadion ul. Ściegiennego 8 • Widzów: ok. 6 500 • Bramki: Puchalski (18'), J. Kępa (67')
+          </p>
+          <p style="margin:0 0 6px 0;">
+            <em>Przegląd sportowy regionu:</em> Przyjezdni z Lublina zapowiadali wywiezienie z Kielc dwóch punktów, jednak podopieczni trenera Baniaka szybko ostudzili ich zapał. Już w 18. minucie stoper Marian Puchalski najwyżej wyskoczył do dośrodkowania z rzutu rożnego i głową otworzył wynik. Po zmianie stron Motor odsłonił tyły, co w 67. minucie bezlitośnie wykorzystał Janusz Kępa po prostopadłym podaniu Marka Kusty.
+          </p>
+          <div style="font-size:7px; color:#ff8800;">Wyróżnieni: Andrzej Woźniak, Marian Puchalski, Janusz Kępa.</div>
+        </div>
+
+        <div class="wb-white-box" style="margin-bottom:0;">
+          <div style="background:#ffffff; color:#0055aa; padding:4px 6px; margin-bottom:6px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+            <span>WIOSNA 1954 • PUCHAR POLSKI</span>
+            <span>1/8 FINAŁU</span>
+          </div>
+          <h4 style="margin:0 0 5px 0; color:#ff8800;">„Historyczny marsz do ćwierćfinału” — Gwardia/Błękitni Kielce – Stal Sosnowiec 2:1</h4>
+          <p style="font-size:7.5px; margin:0 0 6px 0; color:#b8d8f8;">
+            Stadion ul. Ściegiennego 8 • Widzów: ponad 10 000 • Awans do 1/4 finału Pucharu Polski
+          </p>
+          <p style="margin:0 0 6px 0;">
+            <em>Z archiwum kronikarza:</em> Największy pucharowy sukces w dziejach klubu. Kibice z całego województwa kieleckiego szczelnie wypełnili korony wałów wokół boiska, by obejrzeć sensacyjne wyeliminowanie wyżej notowanej Stali Sosnowiec. Ambitna gra kieleckich piłkarzy dała klubowi upragniony awans do najlepszej ósemki Pucharu Polski w sezonie 1953/54.
+          </p>
+          <div style="font-size:7px; color:#ff8800;">Osiągnięcie: Ćwierćfinał Pucharu Polski 1953/54.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKCJA 5: SPIKSELOWANE ZDJĘCIA ARCHIWALNE (GALERIA IFF / DELUXE PAINT)
+         =================================================================== -->
+    <section id="sec-gallery" class="page-section">
+      <div class="wb-outset">
+        <div class="sec-bar">
+          <span>■ GALERIA ZDJĘĆ IFF / DELUXE PAINT IV (320x192)</span>
+          <span>AMIGA OCS</span>
+        </div>
+
+        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
+          <button class="wb-btn active" onclick="selectGallery('chemar', this)">1. ZESPOL_1992.IFF</button>
+          <button class="wb-btn" onclick="selectGallery('stadion', this)">2. STADION_8.IFF</button>
+          <button class="wb-btn" onclick="selectGallery('derby', this)">3. DERBY_1_0.IFF</button>
+          <button class="wb-btn" onclick="selectGallery('pamiatki', this)">4. SZALIK_BILET.IFF</button>
+        </div>
+
+        <div class="iff-viewer-box">
+          <div id="gallery-wrap" class="iff-scanlines-wrap">
+            <img id="gallery-main-gif" src="Gemini_Generated_Gif_17f2cec017d693c0.gif" alt="GKS Błękitni Kielce 1992" style="display:block;" />
+            <canvas id="gallery-main-canvas" width="320" height="192" style="display:none;"></canvas>
+          </div>
+        </div>
+
+        <div class="wb-inset" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
+            <span style="font-size:7.5px;">Paleta:</span>
+            <button class="wb-btn active" onclick="selectIffMode('WB4', this)">WB 1.3 (4-Col)</button>
+            <button class="wb-btn" onclick="selectIffMode('OCS16', this)">OCS 16-Col</button>
+            <button class="wb-btn" onclick="selectIffMode('HAM32', this)">HAM-6 32-Col</button>
+            <button class="wb-btn" onclick="selectIffMode('BLUEMONO4', this)">Blue Mono 4</button>
+          </div>
+          <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
+            <span style="font-size:7.5px;">Blok:</span>
+            <button class="wb-btn active" onclick="selectIffBlockSize(2, this)">2x2</button>
+            <button class="wb-btn" onclick="selectIffBlockSize(3, this)">3x3</button>
+            <button class="wb-btn" onclick="selectIffBlockSize(4, this)">4x4</button>
+          </div>
+        </div>
+
+        <div id="gallery-desc" class="wb-white-box" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKCJA 6: KARTKA Z KALENDARZA
+         =================================================================== -->
+    <section id="sec-calendar" class="page-section">
+      <div class="wb-outset">
+        <div class="sec-bar">
+          <span>■ KARTKA Z KALENDARZA KIBICA BŁĘKITNYCH</span>
+          <span>WYBIERZ DATĘ</span>
+        </div>
+
+        <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:center; margin-bottom:8px;">
+          <button class="wb-btn" onclick="setCalendarIndex(0)">21.04.1945</button>
+          <button class="wb-btn" onclick="setCalendarIndex(1)">15.05.1949</button>
+          <button class="wb-btn" onclick="setCalendarIndex(2)">06.07.1967</button>
+          <button class="wb-btn" onclick="setCalendarIndex(3)">24.10.1991</button>
+          <button class="wb-btn" onclick="setCalendarIndex(4)">15.06.1992</button>
+          <button class="wb-btn" onclick="setCalendarIndex(5)">31.03.2000</button>
+        </div>
+
+        <div id="full-calendar-box" style="max-width:500px; margin:0 auto;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKCJA 7: KSIĘGA GOŚCI
+         =================================================================== -->
+    <section id="sec-guestbook" class="page-section">
+      <div class="wb-outset">
+        <div class="sec-bar">
+          <span>■ KSIĘGA GOŚCI STRONY GKS BŁĘKITNI KIELCE</span>
+          <span>GUESTBOOK.CGI</span>
+        </div>
+
+        <div class="wb-inset">
+          <div style="margin-bottom:6px; color:#ff8800;">Dopisz swój wpis do Księgi Gości:</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:6px;">
+            <input type="text" id="gb-name" class="retro-input" maxlength="24" placeholder="Nick (np. KSM_Amiga)" />
+            <input type="text" id="gb-district" class="retro-input" maxlength="24" placeholder="Osiedle (np. Barwinek)" />
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="gb-msg" class="retro-input" maxlength="120" placeholder="Pozdrowienia dla Błękitnych..." />
+            <button class="wb-btn" onclick="addGuestbookEntry()">WPISZ</button>
+          </div>
+        </div>
+
+        <div id="guestbook-list"></div>
+      </div>
+    </section>
+
+    <!-- Stopka HTML 3.2 -->
+    <footer class="site-footer">
+      <strong>© 1996–1999 SEKCJA KIBICÓW GKS BŁĘKITNI KIELCE • UL. ŚCIEGIENNEGO 8</strong><br/>
+      AMIGA 1200 (030/50MHz) • DELUXE PAINT IV &amp; AWEB 3.0 • blekitni@kielce.amiganet.pl
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SILNIK PIKSELIZACJI SYMULATORA AMIGI (LO-RES + 4x4 BAYER + PALETY OCS)
+       ========================================================================= */
+    const AmigaGFX = (() => {
+      // 1. Klasyczna paleta 4-kolorowa Amiga Workbench 1.3 (RGB4096)
+      const PAL_WB4 = [
+        [0, 85, 170],     // #0055AA Workbench Blue
+        [255, 255, 255],  // #FFFFFF White
+        [0, 0, 0],        // #000000 Black
+        [255, 136, 0]     // #FF8800 Amiga Orange
+      ];
+
+      // 2. Autentyczna 16-kolorowa paleta Amiga OCS (12-bit RGB4096 zoptymalizowana pod IFF)
+      const PAL_OCS16 = [
+        [0, 0, 0],        // #000000
+        [255, 255, 255],  // #FFFFFF
+        [0, 34, 102],     // #002266
+        [0, 85, 170],     // #0055AA
+        [51, 136, 221],   // #3388DD
+        [136, 204, 255],  // #88CCFF
+        [170, 170, 170],  // #AAAAAA
+        [85, 85, 85],     // #555555
+        [255, 136, 0],    // #FF8800
+        [204, 51, 34],    // #CC3322
+        [238, 170, 136],  // #EEAA88
+        [68, 136, 51],    // #448833
+        [136, 102, 68],   // #886644
+        [34, 68, 34],     // #224422
+        [187, 170, 153],  // #BBAA99
+        [34, 34, 51]      // #222233
+      ];
+
+      // 3. Paleta 32-kolorowa HAM-6 / EHB (12-bitowa siatka Amiga RGB4096)
+      const PAL_HAM32 = [
+        [0, 0, 0],        [17, 17, 34],     [34, 34, 51],     [51, 51, 68],
+        [85, 85, 85],     [119, 119, 119],  [153, 153, 153],  [187, 187, 187],
+        [221, 221, 221],  [255, 255, 255],  [0, 34, 85],      [0, 51, 119],
+        [0, 85, 170],     [34, 119, 204],   [85, 153, 238],   [153, 204, 255],
+        [204, 221, 255],  [255, 136, 0],    [238, 119, 85],   [204, 51, 34],
+        [153, 34, 34],    [238, 187, 153],  [204, 153, 119],  [170, 136, 102],
+        [136, 102, 68],   [102, 85, 68],    [187, 170, 153],  [221, 204, 187],
+        [34, 68, 34],     [51, 102, 51],    [85, 136, 68],    [119, 153, 102]
+      ];
+
+      // 4. Paleta Blue Mono 4-Shade (4-odcieniowy niebieski monitor Amiga)
+      const PAL_BLUEMONO4 = [
+        [0, 17, 51],      // #001133
+        [0, 51, 119],     // #003377
+        [0, 102, 204],    // #0066CC
+        [153, 221, 255]   // #99DDFF
+      ];
+
+      // Klasyczna matryca uporządkowanego ditheringu Bayera 4x4 z symulatora Amigi
+      const BAYER_4X4 = [
+        [ 0,  8,  2, 10],
+        [12,  4, 14,  6],
+        [ 3, 11,  1,  9],
+        [15,  7, 13,  5]
+      ];
+
+      function getPalette(mode) {
+        if (mode === 'OCS16') return PAL_OCS16;
+        if (mode === 'HAM32') return PAL_HAM32;
+        if (mode === 'BLUEMONO4') return PAL_BLUEMONO4;
+        return PAL_WB4;
+      }
+
+      // Snapping pojedynczego kanału do 12-bitowej głębi koloru Amiga OCS (0x00, 0x11, ..., 0xFF)
+      function snapAmiga12Bit(v) {
+        const clamped = Math.max(0, Math.min(255, Math.round(v)));
+        return Math.round(clamped / 17) * 17;
+      }
+
+      // Kwantyzacja z matrycą Bayera 4x4 i odległością euklidesową RGB (dokładny algorytm Amiga IFF)
+      function applyAmigaBayerQuantization(imgData, w, h, mode = 'WB4') {
+        const pal = getPalette(mode);
+        const d = imgData.data;
+        const spread = (mode === 'WB4' || mode === 'BLUEMONO4') ? 68 : (mode === 'OCS16' ? 38 : 24);
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const threshold = (BAYER_4X4[y & 3][x & 3] + 0.5) / 16 - 0.5;
+            const delta = threshold * spread;
+
+            let r = d[idx] + delta;
+            let g = d[idx + 1] + delta;
+            let b = d[idx + 2] + delta;
+
+            // W trybie Blue Mono konwertujemy najpierw na luminancję + przesunięcie w błękit
+            if (mode === 'BLUEMONO4') {
+              const lum = Math.max(0, Math.min(255, r * 0.299 + g * 0.587 + b * 0.114));
+              r = lum * 0.35;
+              g = lum * 0.72;
+              b = Math.min(255, lum * 1.15);
+            }
+
+            // Redukcja do 12-bitowej przestrzeni barw Amiga OCS (4096 kolorów)
+            r = snapAmiga12Bit(r);
+            g = snapAmiga12Bit(g);
+            b = snapAmiga12Bit(b);
+
+            // Najbliższy kolor z palety sprzętowej Amigi (odległość euklidesowa RGB)
+            let bestDist = Infinity;
+            let best = pal[0];
+            for (let i = 0; i < pal.length; i++) {
+              const [pr, pg, pb] = pal[i];
+              const dr = r - pr;
+              const dg = g - pg;
+              const db = b - pb;
+              const dist = dr * dr + dg * dg + db * db;
+              if (dist < bestDist) {
+                bestDist = dist;
+                best = pal[i];
+              }
+            }
+
+            d[idx] = best[0];
+            d[idx + 1] = best[1];
+            d[idx + 2] = best[2];
+            d[idx + 3] = 255;
+          }
+        }
+        return imgData;
+      }
+
+      // Potok przetwarzania symulatora Amigi:
+      // 1. Render źródłowy -> 2. Downsample Lo-Res -> 3. Bayer 4x4 + Paleta OCS -> 4. Nearest-neighbor + CRT 1084S
+      function runAmigaPixelationPipeline(srcCanvas, targetCanvas, options = {}) {
+        const mode = options.mode || 'WB4';
+        const blockSize = options.blockSize || 2;
+        const scanlines = options.scanlines !== undefined ? options.scanlines : true;
+        const label = options.label || '';
+
+        const outW = targetCanvas.width || 320;
+        const outH = targetCanvas.height || 192;
+        const loW = Math.max(40, Math.floor(outW / blockSize));
+        const loH = Math.max(24, Math.floor(outH / blockSize));
+
+        // Etap 2: Downsampling do bufora Amiga Lo-Res (np. 160x96, 106x64 lub 80x48)
+        const loCanvas = document.createElement('canvas');
+        loCanvas.width = loW;
+        loCanvas.height = loH;
+        const loCtx = loCanvas.getContext('2d');
+        loCtx.imageSmoothingEnabled = true; // lekkie uśrednienie pikseli przed kwantyzacją Bayera
+        loCtx.drawImage(srcCanvas, 0, 0, loW, loH);
+
+        // Etap 3: Dithering 4x4 Bayera + Kwantyzacja do palety sprzętowej Amigi
+        const imgData = loCtx.getImageData(0, 0, loW, loH);
+        applyAmigaBayerQuantization(imgData, loW, loH, mode);
+        loCtx.putImageData(imgData, 0, 0);
+
+        // Etap 4: Skalowanie nearest-neighbor bez rozmycia
+        const outCtx = targetCanvas.getContext('2d');
+        outCtx.imageSmoothingEnabled = false;
+        outCtx.clearRect(0, 0, outW, outH);
+        outCtx.drawImage(loCanvas, 0, 0, outW, outH);
+
+        // Opcjonalne linie skanowania monitora Commodore 1084S
+        if (scanlines) {
+          outCtx.fillStyle = 'rgba(0, 8, 24, 0.24)';
+          for (let y = 1; y < outH; y += 2) {
+            outCtx.fillRect(0, y, outW, 1);
+          }
+        }
+
+        // Etykieta IFF w lewym dolnym rogu (w stylu przeglądarki AWeb / PPShow)
+        if (label) {
+          const boxW = Math.min(outW - 8, label.length * 6 + 10);
+          outCtx.fillStyle = '#000000';
+          outCtx.fillRect(4, outH - 15, boxW, 11);
+          outCtx.strokeStyle = '#ffffff';
+          outCtx.strokeRect(4.5, outH - 14.5, boxW - 1, 10);
+          outCtx.fillStyle = '#ff8800';
+          outCtx.font = '6.5px "Press Start 2P", monospace';
+          outCtx.fillText(label, 8, outH - 7);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // DOKŁADNY HERB GKS BŁĘKITNI KIELCE (TRYB WB-MONO NIEBIESKI LUB ORYGINAŁ)
+      // -----------------------------------------------------------------------
+      function drawExactBlekitniCrest(canvas, monoBlue = true) {
+        const w = 136, h = 156;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+
+        // Tło panelu Amiga Workbench Blue
+        ctx.fillStyle = '#0055aa';
+        ctx.fillRect(0, 0, w, h);
+
+        function poly(pts, fill, stroke = null, lw = 1) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        }
+
+        ctx.save();
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        function drawCrestSilhouette(color, expand) {
+          ctx.fillStyle = color;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = expand;
+
+          poly([[44, 14], [79, 28], [72, 47], [37, 34]], color, color, expand);
+          poly([[24, 34], [122, 57], [116, 73], [19, 51]], color, color, expand);
+
+          ctx.beginPath();
+          ctx.moveTo(27, 51);
+          ctx.quadraticCurveTo(22, 118, 52, 144);
+          ctx.quadraticCurveTo(86, 134, 116, 72);
+          ctx.lineTo(27, 51);
+          ctx.closePath();
+          ctx.fill();
+          if (expand > 0) ctx.stroke();
+        }
+
+        drawCrestSilhouette('#ffffff', 8);
+        drawCrestSilhouette('#000000', 2);
+
+        // Górna kratownica (4 kolumny x 3 rzędy białych okienek)
+        const gridTopLeft = [46, 17], gridTopRight = [76, 29];
+        const gridBotLeft = [40, 34], gridBotRight = [70, 45];
+        const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        const bilerp = (u, v) => lerp2(lerp2(gridTopLeft, gridTopRight, u), lerp2(gridBotLeft, gridBotRight, u), v);
+
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 4; col++) {
+            const u0 = col * 0.25 + 0.045, u1 = (col + 1) * 0.25 - 0.045;
+            const v0 = row * 0.333 + 0.06, v1 = (row + 1) * 0.333 - 0.06;
+            poly([bilerp(u0, v0), bilerp(u1, v0), bilerp(u1, v1), bilerp(u0, v1)], '#ffffff');
+          }
+        }
+
+        // 5 wygiętych w łuk białych pasów po lewej stronie
+        for (let i = 0; i < 5; i++) {
+          const xTop0 = 31 + i * 6.5, xTop1 = xTop0 + 4.2;
+          const xBot0 = 49 + i * 4.5, xBot1 = xBot0 + 3.0;
+          const yBot = 135 - i * 3.8;
+
+          ctx.beginPath();
+          ctx.moveTo(xTop0, 53 + i * 1.4);
+          ctx.quadraticCurveTo(xTop0 - 3, 98, xBot0, yBot);
+          ctx.lineTo(xBot1, yBot - 1.5);
+          ctx.quadraticCurveTo(xTop1 - 3, 97, xTop1, 53 + (i + 0.6) * 1.4);
+          ctx.closePath();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        }
+
+        // Trójkątne pole po prawej stronie
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(67, 61);
+        ctx.lineTo(95, 68);
+        ctx.quadraticCurveTo(84, 98, 69, 117);
+        ctx.closePath();
+        ctx.clip();
+
+        poly([[64, 58], [98, 66], [96, 82], [64, 86]], monoBlue ? '#ff8800' : '#e01b1b');
+        poly([[64, 86], [96, 82], [90, 99], [64, 104]], '#ffffff');
+        poly([[64, 104], [90, 99], [78, 122], [64, 122]], '#0055aa');
+
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(64, 86); ctx.lineTo(96, 82);
+        ctx.moveTo(64, 104); ctx.lineTo(90, 99);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.moveTo(67, 61);
+        ctx.lineTo(95, 68);
+        ctx.quadraticCurveTo(84, 98, 69, 117);
+        ctx.closePath();
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Napis na poziomej wstędze: G•K•S•BŁĘKITNI
+        ctx.save();
+        ctx.translate(25, 44);
+        ctx.rotate(0.225);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9.5px "Courier New", monospace';
+        ctx.fillText('G•K•S•BŁĘKITNI', 1, 2);
+        ctx.restore();
+
+        // Napis ukośny: KIELCE
+        ctx.save();
+        ctx.translate(82, 115);
+        ctx.rotate(-0.98);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 10px "Courier New", monospace';
+        ctx.fillText('KIELCE', 0, 0);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // -----------------------------------------------------------------------
+      // SCENA ŹRÓDŁOWA WYSOKIEJ SZCZEGÓŁOWOŚCI: ZDJĘCIE DRUŻYNY CHEMAR (640x384)
+      // Przepuszczana przez potok Amiga Lo-Res + 4x4 Bayer Dithering
+      // -----------------------------------------------------------------------
+      function buildChemarSourceCanvas() {
+        const w = 640, h = 384;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+
+        // 1. Zachmurzone kieleckie niebo z subtelnym gradientem (idealnym pod dithering Bayera!)
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 155);
+        skyGrad.addColorStop(0, '#eef2f8');
+        skyGrad.addColorStop(0.6, '#d8e0ec');
+        skyGrad.addColorStop(1, '#bcc6d6');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, 155);
+
+        // Chmury dające naturalną fakturę po ditheringu
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(190, 42, 110, 22, 0, 0, Math.PI * 2);
+        ctx.ellipse(490, 55, 130, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Wysoki świerk za pawilonem po lewej stronie (jak na oryginalnym zdjęciu)
+        for (let tier = 0; tier < 14; tier++) {
+          const ty = 6 + tier * 9.5;
+          const halfW = 14 + tier * 5.2;
+          ctx.fillStyle = tier % 2 === 0 ? '#1d3326' : '#2b4736';
+          ctx.beginPath();
+          ctx.moveTo(58, ty);
+          ctx.lineTo(58 - halfW, ty + 18);
+          ctx.lineTo(58 + halfW, ty + 18);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Bezlistne korony drzew w tle za pawilonem
+        ctx.fillStyle = '#68707c';
+        ctx.beginPath();
+        ctx.ellipse(165, 112, 42, 22, 0, 0, Math.PI * 2);
+        ctx.ellipse(420, 110, 48, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Charakterystyczna wysoka betonowa wieża / stanowisko spikerskie nad pawilonem
+        // Cień i bryła trzonu wieży
+        ctx.fillStyle = '#cfc4b6';
+        ctx.fillRect(320, 56, 66, 78);
+        // Pionowe załamanie architektoniczne trzonu wieży
+        ctx.fillStyle = '#92887c';
+        ctx.beginPath();
+        ctx.moveTo(332, 56);
+        ctx.lineTo(342, 56);
+        ctx.lineTo(338, 134);
+        ctx.lineTo(328, 134);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#b4a99b';
+        ctx.beginPath();
+        ctx.moveTo(366, 56);
+        ctx.lineTo(386, 56);
+        ctx.lineTo(392, 134);
+        ctx.lineTo(368, 134);
+        ctx.closePath();
+        ctx.fill();
+
+        // Rozszerzona głowica wieży u góry z okapem
+        ctx.fillStyle = '#dfd4c6';
+        ctx.beginPath();
+        ctx.moveTo(298, 16);
+        ctx.lineTo(410, 14);
+        ctx.lineTo(404, 56);
+        ctx.lineTo(306, 58);
+        ctx.closePath();
+        ctx.fill();
+        // Gzyms / daszek wieży
+        ctx.fillStyle = '#afa496';
+        ctx.fillRect(294, 12, 120, 6);
+        ctx.fillStyle = '#8b8074';
+        ctx.fillRect(304, 55, 102, 4);
+
+        // 4. Parterowy pawilon klubowy z oknami przy ul. Ściegiennego 8
+        const wallGrad = ctx.createLinearGradient(0, 125, 0, 220);
+        wallGrad.addColorStop(0, '#cfc4b8');
+        wallGrad.addColorStop(1, '#afa498');
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 130, 392, 92);
+
+        // Wyższa prawa część pawilonu
+        ctx.fillStyle = '#b8ada0';
+        ctx.fillRect(392, 118, 248, 104);
+
+        // Gzymsy dachowe
+        ctx.fillStyle = '#62584e';
+        ctx.fillRect(0, 127, 392, 5);
+        ctx.fillRect(392, 115, 248, 5);
+
+        // Okna pawilonu (lewe i środkowe)
+        const leftWindows = [28, 64, 100, 138, 188, 266, 316];
+        leftWindows.forEach((wx) => {
+          ctx.fillStyle = '#48423c';
+          ctx.fillRect(wx - 2, 142, 26, 26);
+          ctx.fillStyle = '#262422';
+          ctx.fillRect(wx, 144, 22, 22);
+          ctx.strokeStyle = '#8c8278';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(wx, 144, 22, 22);
+        });
+
+        // Duże okna w prawej części pawilonu
+        [406, 446, 502, 548].forEach((wx, i) => {
+          const ww = i >= 2 ? 38 : 30;
+          const wh = i >= 2 ? 42 : 34;
+          ctx.fillStyle = '#242220';
+          ctx.fillRect(wx, 134, ww, wh);
+          ctx.strokeStyle = '#7c7268';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(wx, 134, ww, wh);
+        });
+
+        // Operator kamery TV i widzowie siedzący na dachu pawilonu po prawej
+        ctx.fillStyle = '#1b1d22';
+        ctx.fillRect(446, 94, 14, 21); // widz 1
+        ctx.fillRect(464, 92, 14, 23); // widz 2
+        // Kamerzysta ze statywem
+        ctx.fillRect(490, 78, 13, 37);
+        ctx.fillStyle = '#e5b894';
+        ctx.fillRect(493, 71, 7, 7);
+        ctx.fillStyle = '#111114';
+        ctx.fillRect(478, 76, 16, 8); // kamera TV
+        ctx.strokeStyle = '#111114';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(486, 84); ctx.lineTo(480, 115);
+        ctx.moveTo(486, 84); ctx.lineTo(492, 115);
+        ctx.stroke();
+
+        // Charakterystyczny czarny maszt z chorągiewką z prawej strony
+        ctx.fillStyle = '#121216';
+        ctx.fillRect(604, 62, 5, 155);
+        ctx.beginPath();
+        ctx.moveTo(609, 62);
+        ctx.lineTo(634, 68);
+        ctx.lineTo(626, 78);
+        ctx.lineTo(634, 88);
+        ctx.lineTo(609, 92);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeRect(584, 98, 44, 8);
+
+        // 5. Tłum kibiców i baner sponsorski za barierką przed pawilonem
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(298, 188, 66, 26);
+        ctx.fillStyle = '#cc2222';
+        ctx.fillRect(302, 192, 58, 7);
+        ctx.fillStyle = '#004499';
+        ctx.fillRect(302, 203, 58, 7);
+
+        for (let kx = 8; kx < 632; kx += 15) {
+          const kh = 28 + (kx % 3) * 4;
+          const ky = 186 - (kx % 2) * 3;
+          ctx.fillStyle = (kx % 30 === 0) ? '#20242c' : ((kx % 45 === 0) ? '#4a4e58' : '#353840');
+          ctx.fillRect(kx, ky, 12, kh);
+          ctx.fillStyle = '#e5b894';
+          ctx.beginPath();
+          ctx.arc(kx + 6, ky - 4, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 6. Piaszczysto-trawiasta nawierzchnia boiska z białą linią pola karnego
+        const pitchGrad = ctx.createLinearGradient(0, 222, 0, 384);
+        pitchGrad.addColorStop(0, '#3a3632');
+        pitchGrad.addColorStop(0.32, '#5a5044');
+        pitchGrad.addColorStop(0.52, '#9c8b72');
+        pitchGrad.addColorStop(1, '#c4b196');
+        ctx.fillStyle = pitchGrad;
+        ctx.fillRect(0, 222, w, 162);
+
+        // Biała linia wapienna boiska po lewej stronie
+        ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, 298);
+        ctx.lineTo(156, 294);
+        ctx.moveTo(52, 296);
+        ctx.lineTo(36, 336);
+        ctx.stroke();
+
+        // 7. Jedenastu zawodników GKS Błękitni Kielce w strojach z logo "CHEMAR"
+        const players = [
+          { x: 26,  y: 184, hScale: 0.98, keeper: false },
+          { x: 86,  y: 186, hScale: 0.97, keeper: false },
+          { x: 126, y: 182, hScale: 0.98, keeper: false },
+          { x: 162, y: 180, hScale: 1.00, keeper: false },
+          { x: 224, y: 180, hScale: 1.01, keeper: false },
+          { x: 274, y: 170, hScale: 1.06, keeper: false }, // wysoki stoper w środku
+          { x: 332, y: 180, hScale: 1.00, keeper: false },
+          { x: 386, y: 176, hScale: 1.02, keeper: false },
+          { x: 440, y: 186, hScale: 0.98, keeper: false },
+          { x: 516, y: 176, hScale: 1.03, keeper: true  }, // bramkarz w łososiowej bluzie
+          { x: 592, y: 184, hScale: 1.00, keeper: false }
+        ];
+
+        players.forEach((p) => {
+          const s = p.hScale;
+          const px = p.x;
+          const py = p.y;
+
+          // Cień pod butami na murawie
+          ctx.fillStyle = 'rgba(20, 16, 12, 0.45)';
+          ctx.beginPath();
+          ctx.ellipse(px, py + 152 * s, 22, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Głowa i ciemne włosy
+          ctx.fillStyle = '#e8ba96';
+          ctx.beginPath();
+          ctx.ellipse(px, py + 6, 8.5, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#2a1e16';
+          ctx.beginPath();
+          ctx.arc(px, py + 2, 9, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          if (p.keeper) {
+            // Bramkarz w pomarańczowo-łososiowej bluzie, czarnych spodenkach i białych rękawicach
+            ctx.fillStyle = '#e87856';
+            ctx.fillRect(px - 20, py + 18, 40, 48 * s);
+            // Czarne wzorki na rękawach bramkarza
+            ctx.fillStyle = '#1c1c22';
+            ctx.fillRect(px - 22, py + 22, 6, 36 * s);
+            ctx.fillRect(px + 16, py + 22, 6, 36 * s);
+
+            // Czarne spodenki bramkarskie
+            ctx.fillStyle = '#141418';
+            ctx.fillRect(px - 16, py + 66 * s, 32, 32 * s);
+
+            // Białe rękawice bramkarskie
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(px - 23, py + 58 * s, 8, 12);
+            ctx.fillRect(px + 15, py + 58 * s, 8, 12);
+          } else {
+            // Koszulka GKS Błękitni Kielce: biały korpus + granatowo-niebieskie rękawy i barki
+            ctx.fillStyle = '#003884';
+            ctx.fillRect(px - 22, py + 18, 44, 46 * s);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(px - 15, py + 20, 30, 44 * s);
+
+            // Niebieski kołnierzyk V-neck oraz poprzeczny pas na klatce piersiowej
+            ctx.fillStyle = '#003884';
+            ctx.beginPath();
+            ctx.moveTo(px - 7, py + 18);
+            ctx.lineTo(px + 7, py + 18);
+            ctx.lineTo(px, py + 27);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillRect(px - 15, py + 31, 30, 6);
+            // Mikro-logo CHEMAR na piersi
+            ctx.fillStyle = '#0055aa';
+            ctx.fillRect(px - 11, py + 42, 22, 4);
+
+            // Niebieskie spodenki z białymi lampasami po bokach
+            ctx.fillStyle = '#004696';
+            ctx.fillRect(px - 16, py + 64 * s, 32, 32 * s);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(px - 16, py + 66 * s, 3, 28 * s);
+            ctx.fillRect(px + 13, py + 66 * s, 3, 28 * s);
+          }
+
+          // Uda, białe getry i czarne korki
+          ctx.fillStyle = '#e4b48e';
+          ctx.fillRect(px - 12, py + 96 * s, 9, 16 * s);
+          ctx.fillRect(px + 3,  py + 96 * s, 9, 16 * s);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(px - 13, py + 112 * s, 10, 32 * s);
+          ctx.fillRect(px + 3,  py + 112 * s, 10, 32 * s);
+
+          ctx.fillStyle = '#121216';
+          ctx.fillRect(px - 16, py + 144 * s, 14, 7);
+          ctx.fillRect(px + 3,  py + 144 * s, 14, 7);
+        });
+
+        return c;
+      }
+
+      let cachedChemarSource = null;
+
+      function drawChemarTeamPhoto(canvas, options = {}) {
+        if (!cachedChemarSource) {
+          cachedChemarSource = buildChemarSourceCanvas();
+        }
+        runAmigaPixelationPipeline(cachedChemarSource, canvas, {
+          mode: options.mode || 'OCS16',
+          blockSize: options.blockSize || 2,
+          scanlines: options.scanlines !== undefined ? options.scanlines : false,
+          label: 'GKS BLEKITNI KIELCE 1992 • SCIEGIENNEGO 8'
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // POZOSTAŁE SCENY ARCHIWALNE W GALERII IFF (TEN SAM POTOK BAYERA AMIGI)
+      // -----------------------------------------------------------------------
+      function drawGalleryImage(canvas, type, options = {}) {
+        if (type === 'chemar') {
+          drawChemarTeamPhoto(canvas, options);
+          return;
+        }
+
+        const srcW = 640, srcH = 384;
+        const src = document.createElement('canvas');
+        src.width = srcW;
+        src.height = srcH;
+        const ctx = src.getContext('2d');
+
+        if (type === 'stadion') {
+          // Stadion przy ul. Ściegiennego 8 z płynnym gradientem nieba pod dithering Bayera
+          const sky = ctx.createLinearGradient(0, 0, 0, 170);
+          sky.addColorStop(0, '#2277dd');
+          sky.addColorStop(1, '#99ccff');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, srcW, 175);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(110, 48, 52, 14, 0, 0, Math.PI * 2);
+          ctx.ellipse(450, 56, 64, 16, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Wały ziemne z kibicami
+          ctx.fillStyle = '#555555';
+          ctx.fillRect(0, 150, srcW, 96);
+          for (let r = 0; r < 6; r++) {
+            const ry = 156 + r * 14;
+            for (let kx = 12; kx < srcW - 18; kx += 20) {
+              ctx.fillStyle = (kx + r) % 2 === 0 ? '#0055aa' : '#ffffff';
+              ctx.fillRect(kx, ry, 12, 9);
+              ctx.fillStyle = '#e8ba96';
+              ctx.fillRect(kx + 3, ry - 4, 6, 4);
+            }
+          }
+
+          // Słynny zegar boiskowy
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(416, 62, 168, 88);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(416, 62, 168, 88);
+          ctx.fillStyle = '#ff8800';
+          ctx.font = 'bold 20px monospace';
+          ctx.fillText('BLEKITNI 1', 432, 96);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText('KORONA   0', 432, 128);
+
+          // Murawa boiska
+          for (let y = 246; y < srcH; y += 20) {
+            ctx.fillStyle = Math.floor((y - 246) / 20) % 2 === 0 ? '#338833' : '#226622';
+            ctx.fillRect(0, y, srcW, 20);
+          }
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(232, 240, 176, 48);
+
+        } else if (type === 'derby') {
+          // Gol w Derbach Kielc 1:0
+          const bg = ctx.createLinearGradient(0, 0, 0, 160);
+          bg.addColorStop(0, '#002266');
+          bg.addColorStop(1, '#3388dd');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, srcW, 160);
+
+          const turf = ctx.createLinearGradient(0, 160, 0, srcH);
+          turf.addColorStop(0, '#226622');
+          turf.addColorStop(1, '#448833');
+          ctx.fillStyle = turf;
+          ctx.fillRect(0, 160, srcW, 224);
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(408, 120, 184, 112);
+
+          // Napastnik Błękitnych
+          ctx.fillStyle = '#0055aa';
+          ctx.fillRect(216, 192, 40, 48);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(228, 192, 16, 48);
+          ctx.fillRect(212, 240, 40, 20);
+          ctx.fillStyle = '#e8ba96';
+          ctx.beginPath();
+          ctx.arc(236, 178, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Piłka lecąca w okienko
+          ctx.fillStyle = '#ff8800';
+          ctx.beginPath();
+          ctx.arc(552, 144, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+        } else {
+          // Szalik i bilet kibica
+          const bg = ctx.createLinearGradient(0, 0, srcW, srcH);
+          bg.addColorStop(0, '#001133');
+          bg.addColorStop(1, '#0055aa');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, srcW, srcH);
+
+          const colors = ['#0055aa', '#ffffff', '#ff8800', '#ffffff', '#0055aa'];
+          for (let i = 0; i < 5; i++) {
+            ctx.fillStyle = colors[i];
+            ctx.fillRect(48, 48 + i * 16, 544, 16);
+          }
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(120, 60, 400, 48);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 24px monospace';
+          ctx.fillText('BLEKITNI KIELCE 1945', 148, 92);
+
+          // Bilet meczowy
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(64, 176, 344, 168);
+          ctx.fillStyle = '#0055aa';
+          ctx.fillRect(80, 192, 312, 32);
+          ctx.fillStyle = '#000000';
+          ctx.font = 'bold 20px monospace';
+          ctx.fillText('BILET: SCIEGIENNEGO 8', 84, 264);
+          ctx.fillText('II LIGA ROK 1992', 84, 304);
+
+          // Futbolówka
+          ctx.beginPath();
+          ctx.arc(512, 260, 72, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(498, 246, 28, 28);
+        }
+
+        const labels = {
+          stadion: 'STADION UL. SCIEGIENNEGO 8',
+          derby: 'DERBY KIELC 1:0 (24.10.1991)',
+          pamiatki: 'SZALIK & BILET II LIGA 1992'
+        };
+
+        runAmigaPixelationPipeline(src, canvas, {
+          mode: options.mode || 'WB4',
+          blockSize: options.blockSize || 2,
+          scanlines: options.scanlines !== undefined ? options.scanlines : true,
+          label: labels[type] || 'GKS BLEKITNI KIELCE'
+        });
+      }
+
+      return { drawExactBlekitniCrest, drawChemarTeamPhoto, drawGalleryImage };
+    })();
+
+    /* =========================================================================
+       2. DANE HISTORYCZNE, SKŁADY I KARTKA Z KALENDARZA
+       ========================================================================= */
+    const SQUADS_DATA = {
+      '1991-93': {
+        title: 'KADRA GKS BŁĘKITNI KIELCE — II LIGA (1991–1993)',
+        staff: 'Trenerzy: Marian Puchalski, Antoni Hermanowicz • II liga państwowa (grupa wschodnia)',
+        rows: [
+          ['Bramkarze', 'Jacek Bąk, Jarosław Salwa, Marek Soboń', 'Pewny punkt defensywy przy Ściegiennego'],
+          ['Obrońcy', 'Zbigniew Wachowicz, Marek Parzyszek, Grzegorz Wcisło, Robert Różycki, Piotr Gil', 'Twarda gra na własnym stadionie'],
+          ['Pomocnicy', 'Mirosław Kalita, Dariusz Kozubek, Arkadiusz Bilski, Tomasz Brzozowski, Rafał Stefański', 'Motor napędowy akcji skrzydłami'],
+          ['Napastnicy', 'Krzysztof Zięcik, Janusz Kępa, Maciej Pastuszka, Sławomir Gągorowski', 'Skuteczni w derbach i meczach u siebie']
+        ]
+      },
+      '1984-88': {
+        title: 'KADRA GKS BŁĘKITNI KIELCE — II LIGA (1984–1988)',
+        staff: 'Trenerzy: Bogusław Baniak, Czesław Palik • Złota era drugoligowych derbów Kielc',
+        rows: [
+          ['Bramkarze', 'Andrzej Woźniak, Marek Soboń, Henryk Wróbel', 'Czyste konta w derbach z Koroną'],
+          ['Obrońcy', 'Marian Puchalski, Stanisław Gąsior, Waldemar Kępa, Leszek Wójcik', 'Żelazna linia defensywna'],
+          ['Pomocnicy', 'Wiesław Szwajkowski, Marek Kusto, Zbigniew Wójcik, Andrzej Kobylański', 'Dominacja w środku pola'],
+          ['Napastnicy', 'Janusz Kępa, Tadeusz Wiśniewski, Piotr Świerczewski, Ryszard Czerwiec', 'Ulubieńcy kibiców na wałach']
+        ]
+      },
+      '1999-00': {
+        title: 'KADRA GKS BŁĘKITNI KIELCE — OSTATNI SEZON (1999/2000)',
+        staff: 'Trener: Włodzimierz Gąsior • Rozgrywki III ligi przed fuzją 31 marca 2000 r.',
+        rows: [
+          ['Bramkarze', 'Maciej Mielcarz, Rafał Kwapisz', 'Młode pokolenie wychowanków'],
+          ['Obrońcy', 'Paweł Golański, Artur Sarnat, Marcin Kośmicki, Łukasz Szymoniak', 'Wychowankowie kieleckiej szkoły'],
+          ['Pomocnicy', 'Dariusz Kozubek, Grzegorz Piechna, Przemysław Cichoń, Tomasz Nowak', 'Doświadczenie połączone z młodością'],
+          ['Napastnicy', 'Rafał Wójcik, Kamil Kuzera, Michał Goliński', 'Ostatni strzelcy w historii Błękitnych']
+        ]
+      }
+    };
+
+    const CALENDAR_EVENTS = [
+      {
+        day: '21',
+        monthYear: 'KWIETNIA 1945',
+        weekday: 'SOBOTA • IM. ANZELMA, FELIKSA',
+        sunInfo: 'Wsch. 05:28 • Zach. 19:46 • Dzień 14h 18m',
+        title: 'Założenie KS „Partyzant” Kielce',
+        desc: 'Tuż po wojnie przy ul. Ściegiennego 8 powstaje klub „Partyzant”, przekształcony później w GKS Błękitni Kielce.',
+        quote: '„W Kielcach znów toczy się futbolówka — na stadionie przy Ściegiennego odradza się sport.”'
+      },
+      {
+        day: '15',
+        monthYear: 'MAJA 1949',
+        weekday: 'NIEDZIELA • IM. ZOFII, IZYDORA',
+        sunInfo: 'Wsch. 04:41 • Zach. 20:25 • Dzień 15h 44m',
+        title: 'Pierwszy sezon Błękitnych w II lidze',
+        desc: 'Piłkarze Błękitnych rozpoczynają serię 18 sezonów występów na zapleczu polskiej Ekstraklasy.',
+        quote: '„Kielecka twierdza przy Ściegiennego gotowa na przyjęcie drugoligowych rywali.”'
+      },
+      {
+        day: '06',
+        monthYear: 'LIPCA 1967',
+        weekday: 'CZWARTEK • IM. DOMINIKI, GOTARDA',
+        sunInfo: 'Wsch. 04:26 • Zach. 20:56 • Dzień 16h 30m',
+        title: 'Finał Pucharu Polski na naszym stadionie!',
+        desc: 'Stadion GKS Błękitni przy ul. Ściegiennego 8 gości finał Pucharu Polski: Wisła Kraków – Raków Częstochowa 2:0.',
+        quote: '„Kielce stolicą polskiego futbolu — kilkanaście tysięcy kibiców na finale PP przy Ściegiennego!”'
+      },
+      {
+        day: '24',
+        monthYear: 'PAŹDZIERNIKA 1991',
+        weekday: 'CZWARTEK • IM. MARCIANA, RAFAŁA',
+        sunInfo: 'Wsch. 07:16 • Zach. 17:27 • Dzień 10h 11m',
+        title: 'Wielkie Derby: Błękitni – Korona 1:0',
+        desc: 'Na stadionie przy ul. Ściegiennego 8 w obecności ok. 8 000 widzów Błękitni wygrywają 1:0 po golu w 34. minucie.',
+        quote: '„Błękitno-białe szaliki górą! Kielce świętują derbowe zwycięstwo pod zegarem!”'
+      },
+      {
+        day: '15',
+        monthYear: 'CZERWCA 1992',
+        weekday: 'PONIEDZIAŁEK • IM. WITA, JOLANTY',
+        sunInfo: 'Wsch. 04:15 • Zach. 20:59 • Dzień 16h 44m',
+        title: '6. miejsce w II lidze przed Koroną',
+        desc: 'Zespół GKS Błękitni kończy sezon 1991/92 na wysokim 6. miejscu z 37 punktami, wyprzedzając lokalnego rywala.',
+        quote: '„Solidny sezon jedenastki ze Ściegiennego — 37 punktów i miano pierwszej siły w mieście.”'
+      },
+      {
+        day: '31',
+        monthYear: 'MARCA 2000',
+        weekday: 'PIĄTEK • IM. BALBINY, KORNELII',
+        sunInfo: 'Wsch. 06:16 • Zach. 19:09 • Dzień 12h 53m',
+        title: 'Zakończenie działalności i fuzja z Koroną',
+        desc: 'Po 55 latach pięknej historii sekcja piłkarska GKS Błękitni Kielce kończy samodzielną działalność.',
+        quote: '„Pamięć o GKS Błękitni Kielce i ul. Ściegiennego 8 pozostanie w sercach kibiców na zawsze.”'
+      }
+    ];
+
+    const GALLERY_META = {
+      chemar: '<strong>ZESPOL_BLEKITNI_1992.GIF:</strong> Archiwalne zdjęcie jedenastki GKS Błękitni Kielce przed budynkiem klubowym i betonową wieżą na stadionie przy ul. Ściegiennego 8.',
+      stadion: '<strong>STADION_8.IFF (160x96 -> 2x):</strong> Panorama dawnego stadionu GKS Błękitni przy ul. Ściegiennego 8 w Kielcach ze słynnym zegarem boiskowym i wałami ziemnymi.',
+      derby: '<strong>DERBY_1_0.IFF (160x96 -> 2x):</strong> Ujęcie z pojedynku derbowego Błękitni – Korona przy ul. Ściegiennego 8 (1:0 dla Błękitnych).',
+      pamiatki: '<strong>SZALIK_BILET.IFF (160x96 -> 2x):</strong> Pamiątkowy szalik klubowy GKS Błękitni Kielce 1945 oraz oryginalny bilet wstępu z rozgrywek II ligi.'
+    };
+
+    const guestbookEntries = [
+      {
+        name: 'Tomek_A1200',
+        district: 'KSM Kielce',
+        date: '1997-09-14 21:18',
+        msg: 'Pozdrowienia z Amigi 1200! Pamietam derby 1:0 na Sciegiennego, siedzielismy na wale pod zegarem!'
+      },
+      {
+        name: 'Blekitny_Fan85',
+        district: 'Barwinek',
+        date: '1997-08-03 18:42',
+        msg: 'Bialo-niebieskie stroje i stadion przy Sciegiennego 8 to klasyka kieleckiej pilki. Pozdro!'
+      },
+      {
+        name: 'Leszek_Box',
+        district: 'Czarnów',
+        date: '1997-06-22 14:05',
+        msg: 'GKS Blekitni to nie tylko futbol, ale tez wielki Leszek Drogosz i nasi judocy. Szacunek na zawsze!'
+      }
+    ];
+
+    let currentCalIdx = 3;
+    let currentGalleryKey = 'chemar';
+    let currentIffMode = 'OCS16';
+    let currentIffBlockSize = 2;
+    let homePhotoMode = 'ORIG';
+    let homeScanlines = false;
+    let crestMonoBlue = true;
+
+    const MODE_NAMES = {
+      WB4: 'WB 1.3 (4-Col)',
+      OCS16: 'OCS 16-Col',
+      HAM32: 'HAM-6 32-Col',
+      BLUEMONO4: 'Blue Mono 4',
+      ORIG: 'ORYGINAŁ',
+      OCS: 'OCS KONTRAST',
+      BLUEMONO: 'BLUE MONO'
+    };
+
+    /* =========================================================================
+       3. LOGIKA NAWIGACJI I INTERAKCJI STRONY WWW
+       ========================================================================= */
+    function switchPage(pageId, btnEl) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('sec-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-bar .wb-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const matchBtn = document.querySelector(`.nav-bar .wb-btn[data-tab="${pageId}"]`);
+        if (matchBtn) matchBtn.classList.add('active');
+      }
+
+      if (pageId === 'gallery') renderMainGallery();
+      if (pageId === 'calendar') renderCalendarBoxes();
+    }
+
+    function toggleCrestPalette() {
+      crestMonoBlue = !crestMonoBlue;
+      const c = document.getElementById('blekitni-crest-canvas');
+      const lbl = document.getElementById('crest-pal-label');
+      if (c) AmigaGFX.drawExactBlekitniCrest(c, crestMonoBlue);
+      if (lbl) lbl.textContent = crestMonoBlue ? 'WB-MONO' : 'ORYGINAŁ';
+    }
+
+    function renderHomeChemarPhoto() {
+      const img = document.getElementById('home-team-gif');
+      const wrap = document.getElementById('home-photo-wrap');
+      if (img) {
+        img.classList.remove('iff-high-contrast', 'iff-blue-mono');
+        if (homePhotoMode === 'OCS') img.classList.add('iff-high-contrast');
+        if (homePhotoMode === 'BLUEMONO') img.classList.add('iff-blue-mono');
+      }
+      if (wrap) {
+        wrap.classList.toggle('scanlines', homeScanlines);
+      }
+      const spec = document.getElementById('home-iff-spec');
+      if (spec) {
+        spec.textContent = `GIF • ${MODE_NAMES[homePhotoMode] || homePhotoMode}`;
+      }
+    }
+
+    function setHomePhotoMode(mode, btnEl) {
+      homePhotoMode = mode;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.wb-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      renderHomeChemarPhoto();
+    }
+
+    function toggleHomeScanlines(btnEl) {
+      homeScanlines = !homeScanlines;
+      if (btnEl) btnEl.classList.toggle('active', homeScanlines);
+      renderHomeChemarPhoto();
+    }
+
+    function renderCalendarCardHTML(item) {
+      return `
+        <div class="cal-sheet">
+          <div class="cal-header"><strong>★ ${item.monthYear} ★</strong></div>
+          <div style="padding:8px;">
+            <div class="cal-day-big">${item.day}</div>
+            <div class="cal-meta">
+              ${item.weekday}<br/>
+              <span style="color:#ffffff;">${item.sunInfo}</span>
+            </div>
+            <div style="color:#ff8800; font-size:8.5px; margin-bottom:6px; line-height:1.5;">
+              ${item.title}
+            </div>
+            <div style="font-size:8px; line-height:1.65; color:#ffffff;">
+              ${item.desc}
+            </div>
+            <div class="cal-extra-box">
+              <strong style="color:#ff8800;">Z PRASY KIELECKIEJ:</strong><br/>
+              ${item.quote}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalendarBoxes() {
+      const item = CALENDAR_EVENTS[currentCalIdx] || CALENDAR_EVENTS[0];
+      const html = renderCalendarCardHTML(item);
+      const homeBox = document.getElementById('home-calendar-box');
+      const fullBox = document.getElementById('full-calendar-box');
+      if (homeBox) homeBox.innerHTML = html;
+      if (fullBox) fullBox.innerHTML = html;
+    }
+
+    function changeCalendar(delta) {
+      currentCalIdx = (currentCalIdx + delta + CALENDAR_EVENTS.length) % CALENDAR_EVENTS.length;
+      renderCalendarBoxes();
+    }
+
+    function setCalendarIndex(idx) {
+      if (idx >= 0 && idx < CALENDAR_EVENTS.length) {
+        currentCalIdx = idx;
+        renderCalendarBoxes();
+      }
+    }
+
+    function selectGallery(key, btnEl) {
+      currentGalleryKey = key;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.wb-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      renderMainGallery();
+    }
+
+    function selectIffMode(mode, btnEl) {
+      currentIffMode = mode;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.wb-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      renderMainGallery();
+    }
+
+    function selectIffBlockSize(size, btnEl) {
+      currentIffBlockSize = size;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.wb-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      renderMainGallery();
+    }
+
+    function renderMainGallery() {
+      const gifEl = document.getElementById('gallery-main-gif');
+      const canvas = document.getElementById('gallery-main-canvas');
+      if (currentGalleryKey === 'chemar') {
+        if (gifEl) {
+          gifEl.style.display = 'block';
+          gifEl.classList.remove('iff-high-contrast', 'iff-blue-mono');
+          if (currentIffMode === 'BLUEMONO4') gifEl.classList.add('iff-blue-mono');
+          else if (currentIffMode === 'OCS16') gifEl.classList.add('iff-high-contrast');
+        }
+        if (canvas) canvas.style.display = 'none';
+      } else {
+        if (gifEl) gifEl.style.display = 'none';
+        if (canvas) {
+          canvas.style.display = 'block';
+          AmigaGFX.drawGalleryImage(canvas, currentGalleryKey, {
+            mode: currentIffMode,
+            blockSize: currentIffBlockSize,
+            scanlines: true
+          });
+        }
+      }
+      const desc = document.getElementById('gallery-desc');
+      if (desc) desc.innerHTML = GALLERY_META[currentGalleryKey] || '';
+    }
+
+    function showSquad(key, btnEl) {
+      document.querySelectorAll('#sec-squads .wb-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const data = SQUADS_DATA[key];
+      const box = document.getElementById('squad-table-container');
+      if (!data || !box) return;
+
+      box.innerHTML = `
+        <div class="wb-white-box" style="margin-bottom:0;">
+          <div style="color:#ff8800; font-size:9px; margin-bottom:4px;">${data.title}</div>
+          <div style="font-size:7.5px; color:#b8d8f8; margin-bottom:8px;">${data.staff}</div>
+          <table class="retro-table" style="margin-bottom:0;">
+            <thead>
+              <tr><th>Formacja</th><th>Zawodnicy GKS Błękitni</th><th>Uwagi</th></tr>
+            </thead>
+            <tbody>
+              ${data.rows.map(r => `
+                <tr>
+                  <td><strong>${r[0]}</strong></td>
+                  <td><strong>${r[1]}</strong></td>
+                  <td>${r[2]}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGuestbook() {
+      const container = document.getElementById('guestbook-list');
+      if (!container) return;
+      container.innerHTML = guestbookEntries.map((e, idx) => `
+        <div class="wb-white-box" style="${idx === guestbookEntries.length - 1 ? 'margin-bottom:0;' : ''}">
+          <div style="background:#ffffff; color:#0055aa; padding:3px 6px; font-size:7.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+            <span><strong>#${guestbookEntries.length - idx}</strong> • ${escapeHtml(e.name)} (${escapeHtml(e.district)})</span>
+            <span>${escapeHtml(e.date)}</span>
+          </div>
+          <div style="padding-top:6px; font-size:8px; line-height:1.6;">${escapeHtml(e.msg)}</div>
+        </div>
+      `).join('');
+    }
+
+    function addGuestbookEntry() {
+      const nameInput = document.getElementById('gb-name');
+      const distInput = document.getElementById('gb-district');
+      const msgInput = document.getElementById('gb-msg');
+      if (!nameInput || !distInput || !msgInput) return;
+
+      const name = nameInput.value.trim() || 'Kibic_Amiga';
+      const district = distInput.value.trim() || 'Kielce';
+      const msg = msgInput.value.trim();
+      if (!msg) return;
+
+      guestbookEntries.unshift({
+        name,
+        district,
+        date: '1997-10-12 20:00',
+        msg
+      });
+
+      nameInput.value = '';
+      distInput.value = '';
+      msgInput.value = '';
+      renderGuestbook();
+    }
+
+    // Udostępnienie wszystkich funkcji obsługi przycisków w przestrzeni globalnej window
+    window.switchPage = switchPage;
+    window.toggleCrestPalette = toggleCrestPalette;
+    window.setHomePhotoMode = setHomePhotoMode;
+    window.toggleHomeScanlines = toggleHomeScanlines;
+    window.changeCalendar = changeCalendar;
+    window.setCalendarIndex = setCalendarIndex;
+    window.selectGallery = selectGallery;
+    window.selectIffMode = selectIffMode;
+    window.selectIffBlockSize = selectIffBlockSize;
+    window.showSquad = showSquad;
+    window.addGuestbookEntry = addGuestbookEntry;
+
+    // Inicjalizacja wszystkich grafik <canvas> i widżetów po załadowaniu strony
+    window.addEventListener('load', () => {
+      // 1. Dokładny herb GKS Błękitni Kielce w nagłówku strony
+      const crestCanvas = document.getElementById('blekitni-crest-canvas');
+      if (crestCanvas) AmigaGFX.drawExactBlekitniCrest(crestCanvas, crestMonoBlue);
+
+      // 2. Spikselowane zdjęcie drużyny Błękitnych Kielce (CHEMAR) z potokiem Bayera Amigi
+      renderHomeChemarPhoto();
+
+      // 3. Kartka z kalendarza, domyślny skład i Księga Gości
+      renderCalendarBoxes();
+      showSquad('1991-93', document.getElementById('btn-sq-91'));
+      renderGuestbook();
+
+      // 4. Inkrementacja licznika odwiedzin w sesji
+      const counterEl = document.getElementById('visit-counter');
+      if (counterEl) {
+        const nextVal = 4819 + Math.floor(Math.random() * 14);
+        counterEl.textContent = String(nextVal).padStart(6, '0');
+      }
+    });
+  </script>
+</body>
+</html>
