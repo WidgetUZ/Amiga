@@ -463,10 +463,10 @@
 
 <script>
 const HEROES = [
-    { id: 'mcclain', shortName: 'MCCLAIN', name: 'John McClain',   style: '#b5a18a', pants: '#2c3e50', icon: '🔫', comboName: 'Sierpowy + Kolba', basePath: 'assets/mcclain' },
-    { id: 'slater',  shortName: 'SLATER',  name: 'Jack Slater',    style: '#7a3b14', pants: '#2b547e', icon: '🧥', comboName: 'Podbródkowy',      basePath: 'assets/slater' },
-    { id: 'walker',  shortName: 'WALKER',  name: 'Cordell Walker', style: '#3a5a40', pants: '#1f3a52', icon: '🤠', comboName: 'Z Półobrotu!',     basePath: 'assets/walker' },
-    { id: 'spartan', shortName: 'SPARTAN', name: 'John Spartan',   style: '#1d3557', pants: '#111827', icon: '🦾', comboName: 'Frontalny Kop',    basePath: 'assets/spartan' }
+    { id: 'mcclain', shortName: 'MCCLAIN', name: 'John McClain',   style: '#b5a18a', pants: '#2c3e50', icon: '🔫', comboName: 'Sierpowy + Kolba', basePath: 'images/last/mcclain' },
+    { id: 'slater',  shortName: 'SLATER',  name: 'Jack Slater',    style: '#7a3b14', pants: '#2b547e', icon: '🧥', comboName: 'Podbródkowy',      basePath: 'images/last/slater' },
+    { id: 'walker',  shortName: 'WALKER',  name: 'Cordell Walker', style: '#3a5a40', pants: '#1f3a52', icon: '🤠', comboName: 'Z Półobrotu!',     basePath: 'images/last/walker' },
+    { id: 'spartan', shortName: 'SPARTAN', name: 'John Spartan',   style: '#1d3557', pants: '#111827', icon: '🦾', comboName: 'Frontalny Kop',    basePath: 'images/last/spartan' }
 ];
 
 const STAGES = [
@@ -477,7 +477,7 @@ const STAGES = [
         sky: '#111827',
         road: '#4b5563',
         subNames: ['1-1 STREET APPROACH', '1-2 OFFICE HALLWAY', '1-3 UNDERGROUND PARKING', '1-4 PLAZA FRONT (BOSS)'],
-        subPaths: ['assets/stage1_1', 'assets/stage1_2', 'assets/stage1_3', 'assets/stage1_4']
+        subPaths: ['images/last/stage1_1', 'images/last/stage1_2', 'images/last/stage1_3', 'images/last/stage1_4']
     },
     {
         name: 'Dystopia Downtown',
@@ -486,7 +486,7 @@ const STAGES = [
         sky: '#6b7075',
         road: '#9a9fa3',
         subNames: ['2-1 RUINED AVENUE', '2-2 BOARDED SHOPS', '2-3 BANK BREACH', '2-4 DOWNTOWN CORE (BOSS)'],
-        subPaths: ['assets/stage2_1', 'assets/stage2_2', 'assets/stage2_3', 'assets/stage2_4']
+        subPaths: ['images/last/stage2_1', 'images/last/stage2_2', 'images/last/stage2_3', 'images/last/stage2_4']
     },
     {
         name: 'Texas Border',
@@ -495,7 +495,7 @@ const STAGES = [
         sky: '#7c3f1d',
         road: '#8d6e63',
         subNames: ['3-1 DUSTY HIGHWAY', '3-2 BORDER OUTPOST', '3-3 CANYON DEPOT', '3-4 SALOON STREET (BOSS)'],
-        subPaths: ['assets/stage3_1', 'assets/stage3_2', 'assets/stage3_3', 'assets/stage3_4']
+        subPaths: ['images/last/stage3_1', 'images/last/stage3_2', 'images/last/stage3_3', 'images/last/stage3_4']
     },
     {
         name: 'San Angeles',
@@ -504,7 +504,7 @@ const STAGES = [
         sky: '#0f2942',
         road: '#374151',
         subNames: ['4-1 NEON BOULEVARD', '4-2 CRYO FACILITY', '4-3 SUBTERRANEAN SECTOR', '4-4 SAN ANGELES PLAZA (BOSS)'],
-        subPaths: ['assets/stage4_1', 'assets/stage4_2', 'assets/stage4_3', 'assets/stage4_4']
+        subPaths: ['images/last/stage4_1', 'images/last/stage4_2', 'images/last/stage4_3', 'images/last/stage4_4']
     }
 ];
 
@@ -807,7 +807,7 @@ function preloadAvailableAssets(callback) {
     });
 
     enemyKeys.forEach(ek => {
-        loadSmartImage(`assets/${ek}`, (img) => processAndSliceSpriteSheet(assets.enemySpriteSheets, ek, img, false, done), done);
+        loadSmartImage(`images/last/${ek}`, (img) => processAndSliceSpriteSheet(assets.enemySpriteSheets, ek, img, false, done), done);
     });
 
     STAGES.forEach((st, sIdx) => {
